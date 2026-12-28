@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FLYG AI Living House</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#F8FAFC',
+            ink: '#0F172A',
+            muted: '#64748B',
+            accent: '#4F46E5',
+          },
+          boxShadow: {
+            bento: '0 1px 2px 0 rgba(15, 23, 42, 0.03), 0 4px 14px -2px rgba(15, 23, 42, 0.04)',
+            float: '0 18px 40px -10px rgba(15, 23, 42, 0.14), 0 4px 12px -2px rgba(15, 23, 42, 0.06)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-drop { animation: fadeSlideDown 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-in { animation: fadeUp 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .ring-circle { transition: stroke-dashoffset 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans text-ink selection:bg-indigo-100 selection:text-indigo-900 pb-16">
+
+  <!-- ========================================================================= -->
+  <!-- 1. STICKY FULL-WIDTH HEADER (60px)                                        -->
+  <!-- ========================================================================= -->
+  <header class="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-[#E5E7EB]">
+    <div class="w-full h-[60px] px-4 flex items-center justify-between gap-4">
+
+      <!-- LEFT: Single App Switcher (Top-Left Corner) + Divider + Company Logo -->
+      <div class="flex items-center gap-3 sm:gap-3.5 min-w-0">
+        <!-- App Switcher Trigger (Far Left) -> Opens Left Sidebar Drawer -->
+        <button id="app-switcher-btn" onclick="toggleSidebar(event)" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100/90 hover:bg-slate-200/70 border border-slate-200/80 text-xs font-semibold text-ink transition-all shrink-0">
+          <i data-lucide="layout-grid" class="w-4 h-4 text-indigo-600"></i>
+          <span id="current-app-label" class="font-bold text-ink">Home</span>
+          <i id="app-switcher-chevron" data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200"></i>
+        </button>
+
+        <!-- Vertical 1px Divider -->
+        <div class="h-6 w-px bg-slate-200 shrink-0"></div>
+
+        <!-- Logo & Brand Name -->
+        <button onclick="openApp('home')" class="flex items-center gap-2.5 group shrink-0 text-left focus:outline-none">
+          <div class="w-9 h-9 rounded-[10px] bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-sm group-hover:shadow-md transition-all">
+            <!-- Sharp Wing / F SVG Emblem -->
+            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 19L19 5" />
+              <path d="M7 5h12v12" />
+              <path d="M5 12h7" />
+            </svg>
+          </div>
+          <div class="leading-none">
+            <div class="text-[15px] font-extrabold tracking-tight text-ink group-hover:text-indigo-600 transition-colors">FLYG</div>
+            <div class="text-[9px] font-bold tracking-[0.14em] text-muted uppercase mt-0.5">AI LIVING HOUSE</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- RIGHT: Notification Bell + User Avatar (Top-Right Corner) -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Notification Bell -->
+        <div class="relative">
+          <button onclick="toggleNotifMenu(event)" class="relative w-9 h-9 rounded-xl hover:bg-slate-100 text-slate-600 hover:text-ink flex items-center justify-center transition-colors" title="Thông báo">
+            <i data-lucide="bell" class="w-[18px] h-[18px]"></i>
+            <span id="notif-dot" class="absolute top-2 right-2 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white"></span>
+          </button>
+
+          <!-- Notification Dropdown -->
+          <div id="notif-menu" onclick="event.stopPropagation()" class="hidden absolute right-0 mt-2.5 w-72 sm:w-80 bg-white rounded-2xl border border-slate-200 shadow-float p-2.5 z-50 animate-drop">
+            <div class="flex items-center justify-between px-2 py-1.5 mb-1 border-b border-slate-100">
+              <span class="text-xs font-bold text-ink">Thông báo</span>
+              <button onclick="markAllRead()" class="text-[11px] font-semibold text-indigo-600 hover:underline">Đã đọc</button>
+            </div>
+            <div class="space-y-1 text-xs">
+              <div class="p-2.5 rounded-xl hover:bg-slate-50 transition-colors flex gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-indigo-500 mt-1.5 shrink-0"></span>
+                <div>
+                  <div class="font-semibold text-ink">Ca Live tối 20:00 sẵn sàng</div>
+                  <div class="text-[11px] text-muted mt-0.5">Nhớ tick Checklist 60s trước khi lên sóng.</div>
+                </div>
+              </div>
+              <div class="p-2.5 rounded-xl hover:bg-slate-50 transition-colors flex gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 mt-1.5 shrink-0"></span>
+                <div>
+                  <div class="font-semibold text-ink">Quỹ Người Giàu đạt 4.800.000đ</div>
+                  <div class="text-[11px] text-muted mt-0.5">Công khai sổ thu chi tháng 12.</div>
+                </div>
+              </div>
+              <div class="p-2.5 rounded-xl hover:bg-slate-50 transition-colors flex gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-amber-500 mt-1.5 shrink-0"></span>
+                <div>
+                  <div class="font-semibold text-ink">Cảnh báo tồn kho SKU #A02</div>
+                  <div class="text-[11px] text-muted mt-0.5">Máy hút bụi A còn 14 chiếc tại Tầng 1.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- User Account Button -->
+        <div class="relative">
+          <button onclick="toggleUserMenu(event)" class="flex items-center gap-2.5 pl-1 pr-1 sm:pr-2.5 py-1 rounded-full hover:bg-slate-100 transition-colors border border-transparent hover:border-slate-200/80" title="Tài khoản">
+            <div class="relative shrink-0">
+              <div id="hdr-user-avatar" class="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-600 to-violet-600 text-white text-xs font-extrabold flex items-center justify-center ring-2 ring-indigo-100">DD</div>
+              <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white"></span>
+            </div>
+            <div class="hidden sm:block text-left leading-tight">
+              <div id="hdr-user-name" class="text-xs font-bold text-ink">Xuân Dương</div>
+              <div id="hdr-user-role" class="text-[10px] font-medium text-muted">Founder &amp; CEO</div>
+            </div>
+            <i data-lucide="chevron-down" class="hidden sm:block w-3.5 h-3.5 text-slate-400"></i>
+          </button>
+
+          <!-- User Dropdown -->
+          <div id="user-menu" onclick="event.stopPropagation()" class="hidden absolute right-0 mt-2.5 w-64 bg-white rounded-2xl border border-slate-200 shadow-float p-2 z-50 animate-drop">
+            <div class="px-2.5 py-2.5 flex items-center gap-3 border-b border-slate-100 mb-1.5">
+              <div id="dd-user-avatar" class="w-10 h-10 rounded-full bg-slate-900 text-white text-xs font-extrabold flex items-center justify-center shrink-0">DD</div>
+              <div class="min-w-0">
+                <div id="dd-user-name" class="text-xs font-bold text-ink truncate">Đinh Xuân Dương</div>
+                <div id="dd-user-title" class="text-[11px] font-semibold text-indigo-600 truncate">Founder &amp; CEO</div>
+                <div id="dd-user-email" class="text-[10px] text-muted truncate">duong.dx@flyg.vn</div>
+              </div>
+            </div>
+            <div class="space-y-0.5">
+              <button onclick="openProfileModal(false)" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-ink transition-colors">
+                <i data-lucide="user" class="w-3.5 h-3.5 text-slate-400"></i><span>Thông tin cá nhân</span>
+              </button>
+              <button onclick="openPasswordModal()" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-ink transition-colors">
+                <i data-lucide="key-round" class="w-3.5 h-3.5 text-slate-400"></i><span>Đổi mật khẩu</span>
+              </button>
+              <button onclick="openSettingsModal()" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-ink transition-colors">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-slate-400"></i><span>Cài đặt &amp; Bảo mật</span>
+              </button>
+            </div>
+            <div class="my-1.5 border-t border-slate-100"></div>
+            <button onclick="logout()" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 transition-colors">
+              <i data-lucide="log-out" class="w-3.5 h-3.5"></i><span>Đăng xuất</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- SLIDE-DOWN HORIZONTAL APP BAR (LEFT-ALIGNED, PUSHES CONTENT DOWN)       -->
+    <!-- ======================================================================= -->
+    <div id="horizontal-app-bar" onclick="event.stopPropagation()" class="w-full bg-white overflow-hidden transition-all duration-200 ease-out max-h-0 opacity-0">
+      <div id="app-bar-list" class="w-full px-4 py-2.5 border-t border-slate-100 flex items-center justify-start gap-1.5 overflow-x-auto no-scrollbar">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- LEFT SIDEBAR DRAWER (VERTICAL APP LIST, SLIDES FROM LEFT EDGE)            -->
+  <!-- ========================================================================= -->
+  <div id="sidebar-backdrop" onclick="setSidebarOpen(false)" class="fixed inset-0 z-50 bg-slate-900/25 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-200"></div>
+  <aside id="left-sidebar" onclick="event.stopPropagation()" class="fixed top-0 left-0 bottom-0 z-50 w-[272px] max-w-[85vw] bg-white border-r border-slate-200 shadow-float flex flex-col -translate-x-full transition-transform duration-200 ease-out">
+    <!-- Sidebar Header -->
+    <div class="h-[60px] px-4 border-b border-slate-100 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-[9px] bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-xs">
+          <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 19L19 5" /><path d="M7 5h12v12" /><path d="M5 12h7" />
+          </svg>
+        </div>
+        <div class="leading-none">
+          <div class="text-xs font-extrabold text-ink">Ứng dụng FLYG</div>
+          <div class="text-[10px] font-medium text-muted mt-0.5">Chọn phân hệ làm việc</div>
+        </div>
+      </div>
+      <button onclick="setSidebarOpen(false)" class="w-8 h-8 rounded-lg text-slate-400 hover:text-ink hover:bg-slate-100 flex items-center justify-center transition-colors" title="Đóng">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <!-- Vertical List of 6 Apps -->
+    <nav id="sidebar-app-list" class="flex-1 overflow-y-auto p-3 space-y-1.5">
+      <!-- Rendered dynamically by JS -->
+    </nav>
+
+    <!-- Sidebar Footer: RBAC Status Card -->
+    <div class="p-3 border-t border-slate-100 bg-slate-50/70 shrink-0">
+      <div class="p-3 rounded-xl bg-white border border-slate-200/80 flex items-center gap-2.5">
+        <div id="sb-role-avatar" class="w-8 h-8 rounded-lg bg-slate-900 text-white text-[11px] font-extrabold flex items-center justify-center shrink-0">DD</div>
+        <div class="min-w-0 flex-1">
+          <div id="sb-role-name" class="text-xs font-bold text-ink truncate">Đinh Xuân Dương</div>
+          <div class="flex items-center gap-1.5 mt-0.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+            <span id="sb-role-rbac" class="text-[10px] font-semibold text-muted truncate">RBAC: Toàn quyền CEO</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================================================================= -->
+  <!-- 2. APP 1: HOME (4 Segmented Tabs, Ultra-Minimal Bento Grid)               -->
+  <!-- ========================================================================= -->
+  <div id="view-home" class="app-view flex-1 flex flex-col">
+    <!-- 4 Segmented Control Tabs -->
+    <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-6 pb-2">
+      <div class="inline-flex items-center gap-1 bg-white p-1 rounded-2xl border border-slate-200/80 shadow-bento overflow-x-auto no-scrollbar max-w-full">
+        <button onclick="switchHomeTab('overview')" data-tab="overview" class="home-tab shrink-0 px-4 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5">
+          <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i><span>Tổng quan</span>
+        </button>
+        <button onclick="switchHomeTab('dna')" data-tab="dna" class="home-tab shrink-0 px-4 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i><span>12 DNA FLYG</span>
+        </button>
+        <button onclick="switchHomeTab('rules')" data-tab="rules" class="home-tab shrink-0 px-4 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5">
+          <i data-lucide="building-2" class="w-3.5 h-3.5"></i><span>Nội quy 5 Tầng</span>
+        </button>
+        <button onclick="switchHomeTab('fund')" data-tab="fund" class="home-tab shrink-0 px-4 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5">
+          <i data-lucide="trophy" class="w-3.5 h-3.5"></i><span>Thi đua &amp; Quỹ</span>
+        </button>
+      </div>
+    </div>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 space-y-5">
+
+      <!-- ==================== TAB 1: TỔNG QUAN ==================== -->
+      <section id="panel-overview" class="home-panel space-y-5 animate-in">
+        <!-- Row 1: 3 Large Bento KPI Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- KPI SVG Ring -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento p-5 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-medium text-muted">KPI Tháng</div>
+              <div id="ov-kpi-num" class="text-3xl font-extrabold tracking-tight text-ink mt-1">84%</div>
+              <div id="ov-kpi-sub" class="text-[11px] font-semibold text-emerald-600 mt-1">Đang tiến độ</div>
+            </div>
+            <div class="relative w-16 h-16 shrink-0">
+              <svg class="w-full h-full -rotate-90" viewBox="0 0 64 64">
+                <circle cx="32" cy="32" r="26" fill="none" stroke="#F1F5F9" stroke-width="6"></circle>
+                <circle id="ov-kpi-ring" class="ring-circle" cx="32" cy="32" r="26" fill="none" stroke="#4F46E5" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="26"></circle>
+              </svg>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <i data-lucide="target" class="w-4 h-4 text-indigo-600"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Thu nhập tạm tính -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-muted">Thu nhập tạm tính</span>
+              <button onclick="toggleIncome()" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200/80 text-slate-600 flex items-center justify-center transition-colors" title="Ẩn/Hiện">
+                <i id="ov-eye-icon" data-lucide="eye" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <div class="mt-2">
+              <div id="ov-income" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">******</div>
+              <div class="text-[11px] font-medium text-muted mt-1">Đồng bộ Cài đặt bảo mật</div>
+            </div>
+          </div>
+
+          <!-- Điểm thi đua tháng -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-muted">Điểm thi đua tháng</span>
+              <button onclick="switchHomeTab('fund')" class="text-[11px] font-semibold text-indigo-600 hover:underline">Chi tiết</button>
+            </div>
+            <div class="mt-2">
+              <div class="flex items-center gap-2">
+                <span id="ov-score-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                <span id="ov-score-text" class="text-2xl font-extrabold tracking-tight text-ink">0 điểm · XANH</span>
+              </div>
+              <div class="text-[11px] font-medium text-muted mt-1">Quỹ Người Giàu: <span class="font-bold text-ink">4.800.000đ</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: 2 Columns (3 Gốc rễ & 3 Lựa chọn + Check-in mỗi ngày) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-ink">3 Gốc rễ &amp; 3 Lựa chọn</span>
+              <button onclick="switchHomeTab('dna')" class="text-[11px] font-semibold text-indigo-600 hover:underline">12 DNA →</button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70 text-xs font-bold">Đạo đức</span>
+              <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/70 text-xs font-bold">Trí tuệ</span>
+              <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200/70 text-xs font-bold">Nghị lực</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div class="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-center text-xs font-bold text-ink">Danh dự <span class="text-indigo-600">&gt;</span> Doanh số</div>
+              <div class="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-center text-xs font-bold text-ink">Giải pháp <span class="text-indigo-600">&gt;</span> Đổ lỗi</div>
+              <div class="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-center text-xs font-bold text-ink">Tiến bộ <span class="text-indigo-600">&gt;</span> Dễ chịu</div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento p-5 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-ink">Check-in mỗi ngày</span>
+              <span id="checkin-status" class="text-[11px] font-medium text-muted">Chưa check-in</span>
+            </div>
+            <form onsubmit="submitCheckin(event)" class="flex items-center gap-2">
+              <input id="checkin-input" type="text" placeholder="Hôm nay bạn làm gì để FlyG tốt hơn hôm qua?" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all" />
+              <button type="submit" class="w-10 h-10 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shrink-0 transition-colors shadow-sm" title="Gửi">
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: 12 DNA FLYG ==================== -->
+      <section id="panel-dna" class="home-panel hidden space-y-5 animate-in">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold tracking-tight text-ink">12 DNA FLYG</h2>
+            <p class="text-xs text-muted mt-0.5">Bấm vào từng thẻ để xem nguyên tắc chi tiết.</p>
+          </div>
+          <button onclick="openManifestoModal()" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-all flex items-center gap-2">
+            <i data-lucide="book-open" class="w-3.5 h-3.5"></i><span>Đọc Tuyên ngôn FLYG</span>
+          </button>
+        </div>
+
+        <!-- 12 Bento Cards (4 cols desktop, 2 cols mobile) -->
+        <div id="dna-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+
+        <!-- Commit Button -->
+        <div class="flex justify-end pt-1">
+          <button id="dna-commit-btn" onclick="toggleDNACommit()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-all flex items-center gap-2 shadow-sm">
+            <i data-lucide="check" class="w-4 h-4"></i><span>Tôi đã đọc &amp; Cam kết 12 DNA</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: NỘI QUY 5 TẦNG ==================== -->
+      <section id="panel-rules" class="home-panel hidden space-y-4 animate-in">
+        <!-- 5-Floor Selector Bar -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="selectFloor(1)" data-floor="1" class="floor-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5">
+            <i data-lucide="package" class="w-3.5 h-3.5"></i><span>Tầng 1 (Kho &amp; Lab)</span>
+          </button>
+          <button onclick="selectFloor(2)" data-floor="2" class="floor-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5">
+            <i data-lucide="laptop" class="w-3.5 h-3.5"></i><span>Tầng 2 (Văn phòng)</span>
+          </button>
+          <button onclick="selectFloor(3)" data-floor="3" class="floor-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5">
+            <i data-lucide="radio" class="w-3.5 h-3.5"></i><span>Tầng 3 (Phòng Live)</span>
+          </button>
+          <button onclick="selectFloor(4)" data-floor="4" class="floor-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5">
+            <i data-lucide="coffee" class="w-3.5 h-3.5"></i><span>Tầng 4 (Thư giãn &amp; Ngủ)</span>
+          </button>
+          <button onclick="selectFloor(5)" data-floor="5" class="floor-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5">
+            <i data-lucide="utensils" class="w-3.5 h-3.5"></i><span>Tầng 5 (Tập &amp; Bếp)</span>
+          </button>
+        </div>
+
+        <!-- Checklist Box for T3 & T5 -->
+        <div id="floor-checklist-wrap" class="hidden bg-white rounded-2xl border border-slate-200/80 shadow-bento p-4 space-y-3"></div>
+
+        <!-- Minimal Accordion Rules -->
+        <div id="floor-rules-list" class="bg-white rounded-2xl border border-slate-200/80 shadow-bento divide-y divide-slate-100 overflow-hidden"></div>
+      </section>
+
+      <!-- ==================== TAB 4: THI ĐUA & QUỸ ==================== -->
+      <section id="panel-fund" class="home-panel hidden space-y-5 animate-in">
+        <!-- Quỹ Người Giàu Hero Card -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="text-xs font-medium text-muted">Số dư Quỹ Người Giàu (Công khai)</div>
+            <div class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink mt-1">4.800.000đ</div>
+            <div class="flex items-center gap-2 mt-2.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">+5.6tr Thu</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 text-[11px] font-bold">-800k Chi</span>
+            </div>
+          </div>
+          <button onclick="openLedgerModal()" class="self-start sm:self-center px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-all flex items-center gap-2">
+            <i data-lucide="receipt" class="w-3.5 h-3.5"></i><span>Lịch sử thu / chi</span>
+          </button>
+        </div>
+
+        <!-- 5 Score Level Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+          <div class="bg-white rounded-2xl border border-emerald-200/80 p-4 text-center shadow-bento">
+            <div class="text-xs font-extrabold text-emerald-700">0đ · XANH</div>
+            <div class="text-[11px] text-muted mt-1">Tuyên dương</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-blue-200/80 p-4 text-center shadow-bento">
+            <div class="text-xs font-extrabold text-blue-700">1–2đ · NHẮC</div>
+            <div class="text-[11px] text-muted mt-1">100–200k</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-amber-200/80 p-4 text-center shadow-bento">
+            <div class="text-xs font-extrabold text-amber-700">3–4đ · VÀNG</div>
+            <div class="text-[11px] text-muted mt-1">300–400k</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-rose-200/80 p-4 text-center shadow-bento">
+            <div class="text-xs font-extrabold text-rose-700">5–6đ · ĐỎ</div>
+            <div class="text-[11px] text-muted mt-1">Review 1:1</div>
+          </div>
+          <div class="bg-slate-900 rounded-2xl p-4 text-center shadow-bento col-span-2 sm:col-span-1">
+            <div class="text-xs font-extrabold text-white">≥7đ · REVIEW</div>
+            <div class="text-[11px] text-slate-400 mt-1">Văn hóa</div>
+          </div>
+        </div>
+
+        <!-- 7 Operating Principles Chips -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento p-5 space-y-3.5">
+          <div class="text-xs font-bold text-ink">7 Quy ước vận hành <span class="font-normal text-muted">(Bấm để xem)</span></div>
+          <div id="principles-chips" class="flex flex-wrap gap-2"></div>
+          <div id="principle-callout" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-700 leading-relaxed"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 3. APP 2: THỐNG KÊ & BÁO CÁO (CEO & AI - RBAC PROTECTED)                  -->
+  <!-- ========================================================================= -->
+  <div id="view-analytics" class="app-view hidden flex-1 flex flex-col animate-in">
+    <main id="analytics-body" class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
+      <!-- Top Bar -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <h1 class="text-lg font-extrabold tracking-tight text-ink">Thống kê &amp; Báo cáo</h1>
+          <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-bold">CEO &amp; AI</span>
+        </div>
+        <div class="inline-flex bg-white p-1 rounded-xl border border-slate-200/80 shadow-bento self-start sm:self-auto">
+          <button onclick="setPeriod('today')" data-period="today" class="period-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Hôm nay</button>
+          <button onclick="setPeriod('week')" data-period="week" class="period-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Tuần này</button>
+          <button onclick="setPeriod('month')" data-period="month" class="period-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Tháng này</button>
+        </div>
+      </div>
+
+      <!-- 4 KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento p-5">
+          <div class="text-xs font-medium text-muted">Tổng GMV</div>
+          <div id="an-gmv" class="text-2xl font-extrabold text-ink mt-1">1.42 Tỷ</div>
+          <div id="an-gmv-sub" class="text-[11px] font-bold text-emerald-600 mt-1">+18%</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento p-5">
+          <div class="text-xs font-medium text-muted">Hoa hồng dự kiến</div>
+          <div id="an-comm" class="text-2xl font-extrabold text-ink mt-1">170.4 Tr</div>
+          <div id="an-comm-sub" class="text-[11px] font-bold text-emerald-600 mt-1">+12%</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento p-5">
+          <div class="text-xs font-medium text-muted">Hiệu suất Live / giờ</div>
+          <div id="an-kpi" class="text-2xl font-extrabold text-ink mt-1">18.4 Tr</div>
+          <div class="text-[11px] font-bold text-emerald-600 mt-1">KPI Team: 89%</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-rose-200/80 shadow-bento p-5">
+          <div class="text-xs font-medium text-rose-600">Cảnh báo rủi ro</div>
+          <div id="an-risk" class="text-2xl font-extrabold text-rose-600 mt-1 flex items-center gap-2">
+            <span>2 mục</span><span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+          </div>
+          <div class="text-[11px] font-medium text-muted mt-1">Cần xử lý ngay</div>
+        </div>
+      </div>
+
+      <!-- Trợ lý AI Đề xuất -->
+      <div class="bg-gradient-to-r from-indigo-50 via-violet-50/70 to-white rounded-2xl border border-indigo-200/70 p-5 space-y-2.5">
+        <div class="flex items-center gap-2 text-xs font-bold text-indigo-700">
+          <i data-lucide="sparkles" class="w-4 h-4"></i><span>Trợ lý AI Đề xuất</span>
+        </div>
+        <ul class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs text-slate-700">
+          <li class="flex items-center gap-2 bg-white/80 px-3 py-2 rounded-xl border border-indigo-100">
+            <span class="w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>
+            <span class="truncate">Nhập gấp SKU Máy hút bụi A (còn 14 chiếc).</span>
+          </li>
+          <li class="flex items-center gap-2 bg-white/80 px-3 py-2 rounded-xl border border-indigo-100">
+            <span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+            <span class="truncate">Nhắc Hoàng Nam (3đ kỷ luật) giữ chuẩn phòng Live.</span>
+          </li>
+          <li class="flex items-center gap-2 bg-white/80 px-3 py-2 rounded-xl border border-indigo-100">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+            <span class="truncate">Tăng ngân sách phiên 20h (tỷ lệ chuyển đổi 4.8%).</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 2 Interactive Charts -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 shadow-bento p-5">
+          <div class="text-xs font-bold text-ink mb-3">GMV Live vs Video (7 ngày)</div>
+          <div class="h-60 w-full"><canvas id="lineChart"></canvas></div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento p-5">
+          <div class="text-xs font-bold text-ink mb-3">Tỷ trọng ngành hàng</div>
+          <div class="h-60 w-full flex items-center justify-center"><canvas id="doughnutChart"></canvas></div>
+        </div>
+      </div>
+
+      <!-- 7-Member Performance Table -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento overflow-hidden">
+        <div class="p-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <span class="text-xs font-bold text-ink">Đánh giá hiệu suất 7 nhân sự</span>
+          <div class="inline-flex bg-slate-100 p-0.5 rounded-xl self-start sm:self-auto">
+            <button onclick="filterTeam('all')" data-dept="all" class="dept-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all">Tất cả</button>
+            <button onclick="filterTeam('live')" data-dept="live" class="dept-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all">Trợ Live</button>
+            <button onclick="filterTeam('ops')" data-dept="ops" class="dept-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all">Vận hành</button>
+            <button onclick="filterTeam('accounting')" data-dept="accounting" class="dept-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all">Kế toán</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50/80 border-b border-slate-100 text-[10px] font-bold uppercase tracking-wider text-muted">
+                <th class="py-3 px-4">Nhân sự</th>
+                <th class="py-3 px-4">Bộ phận</th>
+                <th class="py-3 px-4">% KPI</th>
+                <th class="py-3 px-4">Kỷ luật</th>
+                <th class="py-3 px-4 text-right">Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody id="team-tbody" class="divide-y divide-slate-100 text-xs"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <!-- Access Denied Lock Screen -->
+    <div id="analytics-locked" class="hidden flex-1 flex items-center justify-center p-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-bento max-w-sm w-full p-7 text-center space-y-4">
+        <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto">
+          <i data-lucide="lock" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="text-base font-extrabold text-ink">Khu vực bảo mật CEO</div>
+          <p class="text-xs text-muted mt-1">Vai trò hiện tại không có quyền truy cập Thống kê &amp; Báo cáo.</p>
+        </div>
+        <button onclick="openApp('home')" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-all">
+          Quay về Home
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 4. OTHER APPS: KINH DOANH, BÁN HÀNG LIVE, CHẤM CÔNG, KẾ TOÁN & RBAC LOCK  -->
+  <!-- ========================================================================= -->
+  <!-- APP 2: KINH DOANH (Kanban ngắn: Nhãn hàng & CSKH) -->
+  <div id="view-business" class="app-view hidden flex-1 flex flex-col animate-in">
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-lg font-extrabold tracking-tight text-ink">Kinh doanh — Nhãn hàng &amp; CSKH</h1>
+          <p class="text-xs text-muted mt-0.5">Kanban gọn theo dõi tiến độ booking &amp; mẫu thử.</p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">12 Nhãn hàng</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento p-4 space-y-3">
+          <div class="flex items-center justify-between"><span class="text-xs font-bold text-ink">Đang đàm phán</span><span class="text-[11px] font-bold text-slate-400">2</span></div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1">
+            <div class="text-xs font-bold text-ink">Dreame Vietnam</div>
+            <div class="text-[11px] text-muted">Deal hoa hồng 15% • Robot X40</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1">
+            <div class="text-xs font-bold text-ink">LocknLock Official</div>
+            <div class="text-[11px] text-muted">Combo Nồi chiên • Chờ duyệt giá</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento p-4 space-y-3">
+          <div class="flex items-center justify-between"><span class="text-xs font-bold text-indigo-700">Đã nhận mẫu (Tầng 1)</span><span class="text-[11px] font-bold text-indigo-400">2</span></div>
+          <div class="p-3 rounded-xl bg-indigo-50/50 border border-indigo-100 space-y-1">
+            <div class="text-xs font-bold text-ink">Philips Gia dụng</div>
+            <div class="text-[11px] text-muted">Máy lọc không khí • Đang test Lab</div>
+          </div>
+          <div class="p-3 rounded-xl bg-indigo-50/50 border border-indigo-100 space-y-1">
+            <div class="text-xs font-bold text-ink">Ecovacs Deebot</div>
+            <div class="text-[11px] text-muted">Chờ quay video ngắn T3</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento p-4 space-y-3">
+          <div class="flex items-center justify-between"><span class="text-xs font-bold text-emerald-700">Đang bán &amp; CSKH</span><span class="text-[11px] font-bold text-emerald-500">2</span></div>
+          <div class="p-3 rounded-xl bg-emerald-50/50 border border-emerald-100 space-y-1">
+            <div class="text-xs font-bold text-ink">Roborock Q Revo</div>
+            <div class="text-[11px] text-muted">GMV 420Tr • 0 khiếu nại</div>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50/50 border border-emerald-100 space-y-1">
+            <div class="text-xs font-bold text-ink">Xiaomi Smart Home</div>
+            <div class="text-[11px] text-muted">Cần bổ sung 20 mẫu mới</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- APP 3: BÁN HÀNG (Livestream 3 bước: Trước - Trong - Sau Live) -->
+  <div id="view-sales" class="app-view hidden flex-1 flex flex-col animate-in">
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-lg font-extrabold tracking-tight text-ink">Bán hàng — Livestream 3 bước</h1>
+          <p class="text-xs text-muted mt-0.5">Phiên tối nay 20:00 • Phòng Live 01 (Tầng 3).</p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-600 text-xs font-bold flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>Sắp lên sóng
+        </span>
+      </div>
+      <div id="sales-steps-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+    </main>
+  </div>
+
+  <!-- APP 4: CHẤM CÔNG (Check-in GPS 1 chạm & Nghỉ phép) -->
+  <div id="view-attendance" class="app-view hidden flex-1 flex flex-col animate-in">
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
+      <h1 class="text-lg font-extrabold tracking-tight text-ink">Chấm công — Check-in &amp; Nghỉ phép</h1>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="md:col-span-2 bg-white rounded-2xl border border-slate-200/80 shadow-bento p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="text-xs font-medium text-muted">Vị trí GPS: FLYG AI Living House (Hợp lệ)</div>
+            <div id="att-status" class="text-2xl font-extrabold text-ink mt-1">Chưa Check-in hôm nay</div>
+            <div class="text-xs text-muted mt-1">Ca hành chính: 08:30 – 17:30</div>
+          </div>
+          <button id="att-btn" onclick="toggleCheckInGPS()" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition-all flex items-center justify-center gap-2 shrink-0">
+            <i data-lucide="map-pin" class="w-4 h-4"></i><span>Check-in GPS 1 chạm</span>
+          </button>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento p-6 flex flex-col justify-between gap-3">
+          <div>
+            <div class="text-xs font-medium text-muted">Phép năm còn lại</div>
+            <div class="text-2xl font-extrabold text-ink mt-1">8.5 ngày</div>
+          </div>
+          <button onclick="showToast('Đã gửi yêu cầu xin nghỉ phép cho Quản lý')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-ink text-xs font-bold transition-colors">
+            + Tạo đơn nghỉ phép
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- SHARED LOCKED / PHASE 2 VIEW -->
+  <div id="view-placeholder" class="app-view hidden flex-1 flex items-center justify-center p-6 animate-in">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-bento max-w-sm w-full p-7 text-center space-y-4">
+      <div id="ph-icon-wrap" class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto">
+        <i id="ph-icon" data-lucide="layers" class="w-6 h-6"></i>
+      </div>
+      <div>
+        <div id="ph-title" class="text-base font-extrabold text-ink">Ứng dụng</div>
+        <p id="ph-desc" class="text-xs text-muted mt-1 leading-relaxed">Sẵn sàng nạp quy trình chi tiết ở bước tiếp theo.</p>
+      </div>
+      <button onclick="openApp('home')" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-all">
+        Quay về Home
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 5. FLOATING DEMO ROLE SWITCHER (Bottom-Right, Keeps Header Ultra Clean)   -->
+  <!-- ========================================================================= -->
+  <div class="fixed bottom-4 right-4 z-30 flex items-center gap-1.5 bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-float rounded-full px-3 py-1.5">
+    <span class="hidden sm:inline text-[10px] font-bold text-muted uppercase tracking-wider mr-1">Chế độ xem Demo:</span>
+    <button onclick="setRole('ceo')" data-role="ceo" class="role-pill px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all">CEO</button>
+    <button onclick="setRole('live')" data-role="live" class="role-pill px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all">Trợ Live</button>
+    <button onclick="setRole('ops')" data-role="ops" class="role-pill px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all">Vận hành</button>
+    <button onclick="setRole('accounting')" data-role="accounting" class="role-pill px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all">Kế toán</button>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 6. LOGIN SCREEN OVERLAY (After Logout)                                    -->
+  <!-- ========================================================================= -->
+  <div id="login-screen" class="hidden fixed inset-0 z-50 bg-canvas flex items-center justify-center p-4 animate-in">
+    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-float w-full max-w-sm p-7 space-y-5">
+      <div class="text-center space-y-1.5">
+        <div class="w-11 h-11 rounded-[12px] bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center mx-auto shadow-sm">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 19L19 5" /><path d="M7 5h12v12" /><path d="M5 12h7" />
+          </svg>
+        </div>
+        <h2 class="text-lg font-extrabold tracking-tight text-ink">FLYG AI Living House</h2>
+        <p class="text-xs text-muted">Đăng nhập hệ thống quản trị nội bộ</p>
+      </div>
+
+      <form onsubmit="submitLoginForm(event)" class="space-y-3">
+        <input id="login-email" type="email" value="duong.dx@flyg.vn" placeholder="Email công ty" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+        <input id="login-pwd" type="password" value="••••••••" placeholder="Mật khẩu" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all">Đăng nhập</button>
+      </form>
+
+      <div class="space-y-2.5 pt-2 border-t border-slate-100">
+        <div class="text-[11px] font-semibold text-center text-muted">Đăng nhập nhanh 1 chạm</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="loginWithRole('ceo')" class="px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200/80 hover:border-indigo-200 text-xs font-bold text-ink transition-all">CEO Dương</button>
+          <button onclick="loginWithRole('live')" class="px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200/80 hover:border-indigo-200 text-xs font-bold text-ink transition-all">Trợ Live</button>
+          <button onclick="loginWithRole('ops')" class="px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200/80 hover:border-indigo-200 text-xs font-bold text-ink transition-all">Vận hành</button>
+          <button onclick="loginWithRole('accounting')" class="px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200/80 hover:border-indigo-200 text-xs font-bold text-ink transition-all">Kế toán</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- 7. SHARED MODAL & TOAST                                                   -->
+  <!-- ========================================================================= -->
+  <div id="modal-backdrop" onclick="closeModal()" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl border border-slate-200 shadow-float w-full max-w-md p-6 animate-in max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3.5">
+        <h3 id="modal-title" class="text-sm font-extrabold text-ink">Tiêu đề</h3>
+        <button onclick="closeModal()" class="w-7 h-7 rounded-lg text-slate-400 hover:text-ink hover:bg-slate-100 flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-16 right-4 z-50 translate-y-16 opacity-0 transition-all duration-200 pointer-events-none">
+    <div class="bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-float text-xs font-medium flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toast-text">Đã lưu</span>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- JAVASCRIPT LOGIC                                                          -->
+  <!-- ========================================================================= -->
+  <script>
+    // APPS CONFIG & RBAC
+    const APPS = [
+      { id: 'home', name: 'Home', desc: 'Văn hóa & Nội quy', icon: 'home', color: 'text-indigo-600 bg-indigo-50', roles: ['ceo', 'live', 'ops', 'accounting'] },
+      { id: 'business', name: 'Kinh doanh', desc: 'Nhãn hàng & CSKH', icon: 'briefcase', color: 'text-sky-600 bg-sky-50', roles: ['ceo', 'ops'] },
+      { id: 'sales', name: 'Bán hàng', desc: 'Livestream 3 bước', icon: 'radio', color: 'text-rose-600 bg-rose-50', roles: ['ceo', 'live'] },
+      { id: 'attendance', name: 'Chấm công', desc: 'Check-in & Nghỉ phép', icon: 'clock', color: 'text-emerald-600 bg-emerald-50', roles: ['ceo', 'live', 'ops', 'accounting'] },
+      { id: 'analytics', name: 'Thống kê', desc: 'CEO & Trợ lý AI', icon: 'bar-chart-3', color: 'text-violet-600 bg-violet-50', roles: ['ceo'] },
+      { id: 'accounting', name: 'Kế toán', desc: 'Phase 2 — đang khóa', icon: 'wallet', color: 'text-slate-500 bg-slate-100', roles: [], phase2: true }
+    ];
+
+    const ROLES = {
+      ceo: {
+        shortName: 'Xuân Dương', fullName: 'Đinh Xuân Dương', initials: 'DD', empId: 'FG-001',
+        dept: 'Ban Giám đốc', title: 'Founder & CEO', joinDate: '01/01/2023',
+        email: 'duong.dx@flyg.vn', phone: '0988 123 456', contract: 'Chính thức',
+        kpi: 92, kpiSub: 'Vượt mục tiêu', income: '185.000.000đ', scoreText: '0 điểm · XANH', dot: 'bg-emerald-500'
+      },
+      live: {
+        shortName: 'Minh Anh', fullName: 'Nguyễn Minh Anh', initials: 'MA', empId: 'FG-004',
+        dept: 'Bán hàng Live', title: 'Trợ Live Senior', joinDate: '15/06/2024',
+        email: 'anh.nm@flyg.vn', phone: '0912 345 678', contract: 'Chính thức',
+        kpi: 84, kpiSub: 'Đang tiến độ', income: '21.500.000đ', scoreText: '0 điểm · XANH', dot: 'bg-emerald-500'
+      },
+      ops: {
+        shortName: 'Tuấn Kiệt', fullName: 'Trần Tuấn Kiệt', initials: 'TK', empId: 'FG-006',
+        dept: 'Kinh doanh & Kho', title: 'Chuyên viên Vận hành', joinDate: '10/03/2025',
+        email: 'kiet.tt@flyg.vn', phone: '0934 567 890', contract: 'Chính thức',
+        kpi: 88, kpiSub: 'Ổn định', income: '15.200.000đ', scoreText: '1 điểm · NHẮC', dot: 'bg-blue-500'
+      },
+      accounting: {
+        shortName: 'Thu Hà', fullName: 'Lê Thu Hà', initials: 'TH', empId: 'FG-007',
+        dept: 'Tài chính - Kế toán', title: 'Kế toán nội bộ', joinDate: '01/08/2025',
+        email: 'ha.lt@flyg.vn', phone: '0977 889 900', contract: 'Chính thức',
+        kpi: 95, kpiSub: 'Đúng hạn 100%', income: '14.500.000đ', scoreText: '0 điểm · XANH', dot: 'bg-emerald-500'
+      }
+    };
+
+    const DNA = [
+      { num: '01', icon: 'shield', title: 'Danh dự > Doanh số', sub: 'Không đánh đổi uy tín dài hạn lấy lợi ích ngắn hạn.' },
+      { num: '02', icon: 'user-check', title: 'Không đổ lỗi', sub: 'Không ai trưởng thành bằng cách đổ lỗi. Nhận trách nhiệm trước, tìm giải pháp sau.' },
+      { num: '03', icon: 'wrench', title: 'Không có việc của ai', sub: 'Chỉ có việc cần được giải quyết. Thấy vấn đề, đừng bước qua.' },
+      { num: '04', icon: 'flame', title: 'Làm hết mình - Sống hết mình', sub: 'Làm hết mình trong giờ làm - sống hết mình ngoài giờ. Tập trung khi làm, trọn vẹn khi sống.' },
+      { num: '05', icon: 'heart-handshake', title: 'Khách chưa hài lòng chưa xong', sub: 'Khách hàng chưa hài lòng, công việc chưa xong. Bán hàng là bắt đầu của trách nhiệm, không phải kết thúc.' },
+      { num: '06', icon: 'sun', title: 'Tươi - Tích cực - Giải pháp', sub: 'Năng lượng cũng là một phần của năng lực; có vấn đề thì nói thật, nhưng không lan truyền sự tiêu cực.' },
+      { num: '07', icon: 'book-open', title: 'Học 1 điều - Sửa 1 điều', sub: 'Mỗi ngày học một điều, sửa một điều. Người FlyG không đứng yên.' },
+      { num: '08', icon: 'check-circle-2', title: 'Giữ lời hứa', sub: 'Giữ lời hứa, kể cả khi không ai nhắc. Deadline là lời hứa; cam kết tạo nên niềm tin.' },
+      { num: '09', icon: 'trending-up', title: 'Tạo thêm giá trị', sub: 'Mỗi quyết định phải tạo thêm giá trị cho khách hàng, đồng đội hoặc doanh nghiệp.' },
+      { num: '10', icon: 'users', title: 'Đồng đội thắng mình thắng', sub: 'Không giữ nghề, không giấu bài, không cạnh tranh nội bộ độc hại.' },
+      { num: '11', icon: 'eye-off', title: 'Kỷ luật khi không ai nhìn', sub: 'Đúng giờ, đúng việc, đúng cam kết - không cần ai nhắc.' },
+      { num: '12', icon: 'heart', title: 'Biết ơn & Tử tế', sub: 'Biết ơn để đi xa, tử tế để được nhớ. Rời FlyG, hãy để người khác nhớ nhân cách trước năng lực.' }
+    ];
+
+    const FLOORS = {
+      1: [
+        { n: '01', t: 'Giày dép đúng nơi quy định', d: 'Không để giày dép tại lối đi, cửa kho hoặc khu thử nghiệm.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '02', t: 'Vệ sinh mỗi ngày 01 lần', d: 'Người trực tầng kiểm tra sàn, bụi, rác và bàn thử nghiệm trước khi kết thúc ngày.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '03', t: 'Cửa luôn ở trạng thái an toàn', d: 'Ra/vào phải đóng cửa; khi rời tầng cuối cùng kiểm tra khóa theo checklist. Không khóa chặn lối thoát nạn.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '04', t: 'Hàng ship nhận xong vào khu chờ', d: 'Không để thùng hàng chắn cửa/lối đi. Ghi người nhận và xử lý trong ngày.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '05', t: 'Kho có nhãn - vị trí - phụ trách', d: 'Hàng mẫu, hàng bán, hàng lỗi, hàng trả phải tách khu. Không đặt đồ trực tiếp xuống lối đi.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '06', t: 'Mượn mẫu phải ghi nhận', d: 'Lấy gì - ai lấy - ngày lấy - ngày hoàn trả. Không tự ý mang tài sản khỏi nhà.', b: '2 điểm - 200K', c: 'orange' },
+        { n: '07', t: 'An toàn điện & thử nghiệm', d: 'Không cắm nối tùy tiện, không để thiết bị chạy không người giám sát; tắt nguồn sau test.', b: '2 điểm - 200K', c: 'orange' }
+      ],
+      2: [
+        { n: '01', t: 'Trạng thái tươi - tích cực - giải pháp', d: 'Được nói vấn đề; không lan truyền than phiền, cáu gắt hoặc năng lượng tiêu cực.', b: 'DNA', c: 'green' },
+        { n: '02', t: 'Bàn cá nhân gọn trước khi rời đi', d: 'Laptop, giấy tờ, cốc nước, dây sạc và đồ cá nhân về đúng vị trí.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '03', t: 'Không gian chung dùng xong trả cũ', d: 'Ghế, bàn, đạo cụ, thiết bị, đồ phòng khách - ai dùng người đó hoàn trả.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '04', t: 'Người cuối cùng check 5 điểm', d: 'Điện - điều hòa - cửa - rác - phòng khách. Check xong mới rời nhà.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '05', t: 'Đúng giờ là tôn trọng', d: 'Có mặt sẵn sàng làm việc trước giờ bắt đầu; có việc bất khả kháng phải báo sớm.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '06', t: 'Giữ tập trung trong giờ làm', d: 'Không game, không video giải trí, không làm việc cá nhân kéo dài gây ảnh hưởng công việc chung.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '07', t: 'Nói thẳng - đúng người - kèm giải pháp', d: 'Không nói xấu, không đổ lỗi, không tạo phe nhóm.', b: '2 điểm - 200K', c: 'orange' },
+        { n: '08', t: 'Tài sản công ty có người chịu trách nhiệm', d: 'Mượn/di chuyển thiết bị phải cập nhật; làm hỏng/mất phải báo ngay.', b: '2 điểm - 200K', c: 'orange' }
+      ],
+      3: [
+        { n: '01', t: 'Phòng Live sạch trước & sau ca', d: 'Sàn, bàn, backdrop, dây điện, sản phẩm và rác phải được reset sau mỗi ca.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '02', t: 'Host có mặt trước ca 15 phút', d: 'Test mic, camera, ánh sáng, mạng, kịch bản và ngoại hình trước giờ live.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '03', t: 'Không tự ý nói khác thông tin đã duyệt', d: 'Giá, công dụng, bảo hành, ưu đãi và claim sản phẩm phải đúng tài liệu. Không chắc thì hỏi.', b: '2 điểm - 200K', c: 'orange' },
+        { n: '04', t: 'Vi phạm chính sách kênh phải báo ngay', d: 'Không che lỗi. Dừng nội dung rủi ro, chụp màn hình và báo Account/QL để xử lý.', b: '3 điểm - 300K', c: 'red' },
+        { n: '05', t: 'Account chuẩn bị đủ trước ca', d: 'Sản phẩm - link - giá - voucher - tồn kho - kịch bản - claim - pin/nguồn phải sẵn sàng.', b: '2 điểm - 200K', c: 'orange' },
+        { n: '06', t: 'Sản phẩm live có vị trí cố định', d: 'Không quăng hộp, trộn hàng, bỏ sai SKU; mẫu lỗi/tạm ngưng phải tách riêng.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '07', t: 'Không ăn uống bừa bộn trong set live', d: 'Nước cá nhân có vị trí riêng; đồ ăn dùng ở khu quy định.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '08', t: 'Kết ca = Bàn giao', d: 'Host/Account xác nhận tình trạng thiết bị, sản phẩm và sự cố trước khi rời phòng.', b: '1 điểm - 100K', c: 'amber' }
+      ],
+      4: [
+        { n: '01', t: 'Phòng ngủ - không phận sự miễn vào', d: 'Không tự ý vào, quay phim, chụp ảnh hoặc sử dụng đồ cá nhân trong phòng ngủ.', b: '3 điểm - 300K', c: 'red' },
+        { n: '02', t: 'Phòng thư giãn đăng ký khi ưu tiên', d: 'Khi nhiều người cùng dùng, đăng ký khung giờ trên lịch/nhóm chung.', b: 'Nhắc', c: 'green' },
+        { n: '03', t: 'Dùng xong trả đúng vị trí', d: 'Ghế, máy game, remote, sách, chăn gối, thiết bị thư giãn phải reset như ban đầu.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '04', t: 'Giữ yên tĩnh', d: 'Không mở âm thanh lớn hoặc tụ tập gây ảnh hưởng người đang làm việc/nghỉ ngơi.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '05', t: 'Không tự ý mang tài sản khỏi tầng', d: 'Muốn di chuyển phải báo người quản lý tài sản.', b: '2 điểm - 200K', c: 'orange' },
+        { n: '06', t: 'Đồ ăn đồ uống phải dọn ngay', d: 'Không để cốc, hộp, thức ăn qua đêm trong khu thư giãn.', b: '1 điểm - 100K', c: 'amber' }
+      ],
+      5: [
+        { n: '01', t: 'Bếp: Ai dùng người đó dọn', d: 'Rửa cốc/bát, lau bàn, bếp và bồn rửa ngay sau khi dùng. Không để qua ca.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '02', t: 'Thực phẩm có tên & ngày', d: 'Đồ cá nhân ghi tên; đồ mở hộp ghi ngày. Đồ hỏng/quá hạn được loại bỏ khi tổng vệ sinh.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '03', t: 'Rác & mùi không để qua đêm', d: 'Rác thực phẩm buộc kín và đưa ra điểm tập kết cuối ngày.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '04', t: 'An toàn bếp là ưu tiên số 1', d: 'Người cuối cùng kiểm tra bếp, ổ cắm, thiết bị nhiệt, nước và cửa trước khi rời tầng.', b: '2 điểm - 200K', c: 'orange' },
+        { n: '05', t: 'Phòng tập: Dùng xong reset', d: 'Tạ, thảm, phụ kiện về đúng vị trí; lau mồ hôi trên máy/ghế sau khi tập.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '06', t: 'Không tập khi thiết bị có dấu hiệu hỏng', d: 'Dừng sử dụng, gắn cảnh báo và báo ngay người phụ trách.', b: '2 điểm - 200K', c: 'orange' },
+        { n: '07', t: 'Tôn trọng khung giờ chung', d: 'Không chiếm thiết bị quá lâu; âm thanh ở mức không ảnh hưởng tầng khác.', b: 'Nhắc', c: 'green' },
+        { n: '08', t: 'Đồ dùng chung không mang đi không báo', d: 'Dụng cụ bếp, thể thao, thiết bị công nghệ phải ở đúng tầng/vị trí.', b: '2 điểm - 200K', c: 'orange' }
+      ]
+    };
+
+    const PRINCIPLES = [
+      { t: '1. Tinh thần', d: 'Cơ chế thi đua nội bộ tự nguyện nhằm tạo thói quen tốt, không phải khoản phạt của công ty và không tự động khấu trừ lương, thưởng hay hoa hồng.' },
+      { t: '2. Cách tính', d: 'Mỗi hành vi chưa đạt chuẩn được ghi 1–3 điểm. Mức đóng góp tự nguyện tương ứng: 1 điểm = 100.000đ • 2 điểm = 200.000đ • 3 điểm = 300.000đ.' },
+      { t: '3. Tái phạm x2', d: 'Cùng một lỗi lần thứ 3 trong tháng: mức thi đua x2 và cảnh báo Đỏ. Tái diễn sau cảnh báo: review 1:1 về ý thức và mức độ phù hợp văn hóa.' },
+      { t: '4. Quỹ Người Giàu', d: 'Toàn bộ khoản đóng góp tự nguyện đi vào Quỹ Người Giàu do tập thể quản lý. Thu - chi - số dư công khai hàng tháng.' },
+      { t: '5. Mục đích chi', d: 'Hoạt động chung, liên hoan, trải nghiệm đội nhóm, thưởng nóng và khen thưởng những người giữ chuẩn tốt hoặc tạo giá trị nổi bật.' },
+      { t: '6. Công bằng', d: 'Chỉ ghi điểm khi hành vi rõ ràng/có xác nhận. Người được ghi nhận có quyền giải trình. Không cảm tính, không bêu tên.' },
+      { t: '7. Thưởng & Xóa điểm', d: '0 điểm cả tháng + chủ động giúp đội được tuyên dương & xét thưởng. Có thể xóa 1 điểm khi có hành động cải thiện nổi bật (tối đa 2 điểm/tháng).' }
+    ];
+
+    const PERIODS = {
+      today: { gmv: '68.5 Tr', gmvSub: '+11%', comm: '8.2 Tr', commSub: '+9%', kpi: '16.2 Tr', risk: '1 mục' },
+      week: { gmv: '385 Tr', gmvSub: '+15%', comm: '46.2 Tr', commSub: '+10%', kpi: '17.8 Tr', risk: '2 mục' },
+      month: { gmv: '1.42 Tỷ', gmvSub: '+18%', comm: '170.4 Tr', commSub: '+12%', kpi: '18.4 Tr', risk: '2 mục' }
+    };
+
+    const TEAM = [
+      { name: 'Nguyễn Minh Anh', deptLabel: 'Trợ Live', dept: 'live', kpi: 96, score: 0, status: 'Xanh', sCls: 'bg-emerald-50 text-emerald-700' },
+      { name: 'Phạm Hoàng Nam', deptLabel: 'Trợ Live', dept: 'live', kpi: 102, score: 3, status: 'Vàng', sCls: 'bg-amber-50 text-amber-700' },
+      { name: 'Lê Khánh Linh', deptLabel: 'Trợ Live', dept: 'live', kpi: 91, score: 0, status: 'Xanh', sCls: 'bg-emerald-50 text-emerald-700' },
+      { name: 'Vũ Đức Huy', deptLabel: 'Trợ Live', dept: 'live', kpi: 86, score: 1, status: 'Nhắc', sCls: 'bg-blue-50 text-blue-700' },
+      { name: 'Trần Tuấn Kiệt', deptLabel: 'Vận hành', dept: 'ops', kpi: 84, score: 1, status: 'Nhắc', sCls: 'bg-blue-50 text-blue-700' },
+      { name: 'Đỗ Ngọc Mai', deptLabel: 'Vận hành', dept: 'ops', kpi: 94, score: 0, status: 'Xanh', sCls: 'bg-emerald-50 text-emerald-700' },
+      { name: 'Lê Thu Hà', deptLabel: 'Kế toán', dept: 'accounting', kpi: 95, score: 0, status: 'Xanh', sCls: 'bg-emerald-50 text-emerald-700' }
+    ];
+
+    // STATE
+    let role = 'ceo';
+    let currentApp = 'home';
+    let homeTab = 'overview';
+    let floor = 1;
+    let showInc = false;
+    let dnaCommitted = false;
+    let openRuleIdx = null;
+    let activePrinciple = 0;
+    let liveChips = { Mic: false, Camera: false, Link: false, Đèn: false, Mạng: false, 'Sản phẩm': false, 'Kịch bản': false, 'Giá/Voucher': false };
+    let f5Chips = { 'Nhìn lại': false, 'Dọn lại': false, 'Tắt điện': false, 'Trả đúng chỗ': false };
+    let salesSteps = [
+      { title: '1. Trước Live', items: [{ t: 'Host có mặt trước 15 phút', d: true }, { t: 'Test Mic, Camera, Đèn, Mạng', d: true }, { t: 'Gắn đủ Link, Giá, Voucher', d: false }] },
+      { title: '2. Trong Live', items: [{ t: 'Nói đúng claim đã duyệt', d: false }, { t: 'Ghim sản phẩm đúng kịch bản', d: false }, { t: 'Báo ngay nếu dính gậy kênh', d: false }] },
+      { title: '3. Sau Live', items: [{ t: 'Reset bàn, backdrop, rác', d: false }, { t: 'Trả mẫu về đúng vị trí SKU', d: false }, { t: 'Bàn giao thiết bị & chốt số', d: false }] }
+    ];
+    let checkedInGPS = false;
+    let userSettings = { twoFA: true, hideIncomeDefault: true, notifyLive: true };
+    let lineChartInst = null;
+    let doughnutChartInst = null;
+
+    // LEFT SIDEBAR DRAWER & HEADER DROPDOWNS
+    let sidebarOpen = false;
+
+    function setSidebarOpen(open) {
+      sidebarOpen = open;
+      const sb = document.getElementById('left-sidebar');
+      const bd = document.getElementById('sidebar-backdrop');
+      const chev = document.getElementById('app-switcher-chevron');
+      if (open) {
+        sb.classList.remove('-translate-x-full');
+        bd.classList.remove('opacity-0', 'pointer-events-none');
+        chev.classList.add('rotate-180');
+      } else {
+        sb.classList.add('-translate-x-full');
+        bd.classList.add('opacity-0', 'pointer-events-none');
+        chev.classList.remove('rotate-180');
+      }
+    }
+
+    function closeAllPopovers() {
+      setSidebarOpen(false);
+      document.getElementById('user-menu').classList.add('hidden');
+      document.getElementById('notif-menu').classList.add('hidden');
+    }
+
+    function toggleSidebar(e) {
+      e.stopPropagation();
+      const willOpen = !sidebarOpen;
+      closeAllPopovers();
+      if (willOpen) setSidebarOpen(true);
+    }
+
+    function toggleUserMenu(e) {
+      e.stopPropagation();
+      const menu = document.getElementById('user-menu');
+      const isHidden = menu.classList.contains('hidden');
+      closeAllPopovers();
+      if (isHidden) menu.classList.remove('hidden');
+    }
+
+    function toggleNotifMenu(e) {
+      e.stopPropagation();
+      const menu = document.getElementById('notif-menu');
+      const isHidden = menu.classList.contains('hidden');
+      closeAllPopovers();
+      if (isHidden) menu.classList.remove('hidden');
+    }
+
+    function markAllRead() {
+      document.getElementById('notif-dot').classList.add('hidden');
+      closeAllPopovers();
+      showToast('Đã đánh dấu đã đọc tất cả thông báo');
+    }
+
+    document.addEventListener('click', closeAllPopovers);
+
+    // RENDER VERTICAL LEFT SIDEBAR LIST
+    function renderSidebar() {
+      const list = document.getElementById('sidebar-app-list');
+      list.innerHTML = APPS.map(a => {
+        const allowed = a.roles.includes(role);
+        const active = currentApp === a.id;
+        if (!allowed) {
+          return `
+            <button onclick="openApp('${a.id}')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-slate-400 hover:bg-slate-50 transition-all">
+              <div class="w-9 h-9 rounded-xl bg-slate-100 text-slate-400 flex items-center justify-center shrink-0">
+                <i data-lucide="${a.icon}" class="w-4 h-4"></i>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-bold truncate">${a.name}</div>
+                <div class="text-[10px] text-slate-400 truncate">${a.desc}</div>
+              </div>
+              <i data-lucide="lock" class="w-3.5 h-3.5 text-slate-300 shrink-0"></i>
+            </button>`;
+        }
+        return `
+          <button onclick="openApp('${a.id}')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-all ${active ? 'bg-slate-900 text-white shadow-sm' : 'text-ink hover:bg-slate-100/80'}">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${active ? 'bg-white/15 text-indigo-300' : a.color}">
+              <i data-lucide="${a.icon}" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold truncate">${a.name}</div>
+              <div class="text-[10px] truncate ${active ? 'text-slate-300' : 'text-muted'}">${a.desc}</div>
+            </div>
+            ${active ? '<span class="w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0"></span>' : ''}
+          </button>`;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function openApp(id) {
+      const target = APPS.find(a => a.id === id) || APPS[0];
+      currentApp = target.id;
+      document.getElementById('current-app-label').textContent = target.name;
+      closeAllPopovers();
+      renderSidebar();
+
+      document.querySelectorAll('.app-view').forEach(v => v.classList.add('hidden'));
+      const allowed = target.roles.includes(role);
+
+      if (id === 'home') {
+        document.getElementById('view-home').classList.remove('hidden');
+      } else if (id === 'analytics') {
+        document.getElementById('view-analytics').classList.remove('hidden');
+        checkAnalyticsAccess();
+      } else if (id === 'business' && allowed) {
+        document.getElementById('view-business').classList.remove('hidden');
+      } else if (id === 'sales' && allowed) {
+        document.getElementById('view-sales').classList.remove('hidden');
+        renderSalesSteps();
+      } else if (id === 'attendance' && allowed) {
+        document.getElementById('view-attendance').classList.remove('hidden');
+      } else {
+        document.getElementById('view-placeholder').classList.remove('hidden');
+        const iconWrap = document.getElementById('ph-icon-wrap');
+        const iconEl = document.getElementById('ph-icon');
+        document.getElementById('ph-title').textContent = target.name;
+        if (target.phase2) {
+          iconWrap.className = 'w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mx-auto';
+          iconEl.setAttribute('data-lucide', 'lock');
+          document.getElementById('ph-desc').textContent = 'Phân hệ Kế toán đang khóa — dự kiến mở ở Phase 2.';
+        } else {
+          iconWrap.className = 'w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto';
+          iconEl.setAttribute('data-lucide', 'lock');
+          document.getElementById('ph-desc').textContent = `Vai trò hiện tại không có quyền truy cập phân hệ ${target.name}.`;
+        }
+        lucide.createIcons();
+      }
+    }
+
+    function renderSalesSteps() {
+      document.getElementById('sales-steps-grid').innerHTML = salesSteps.map((s, si) => `
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento p-5 space-y-3">
+          <div class="text-xs font-extrabold text-ink">${s.title}</div>
+          <div class="space-y-2">
+            ${s.items.map((it, ii) => `
+              <button onclick="toggleSalesItem(${si}, ${ii})" class="w-full flex items-center gap-2.5 p-2.5 rounded-xl border text-left text-xs transition-all ${it.d ? 'bg-emerald-50/70 border-emerald-200 text-emerald-800 line-through' : 'bg-slate-50 border-slate-200/70 text-ink hover:bg-slate-100'}">
+                <span class="w-4 h-4 rounded-md border flex items-center justify-center shrink-0 ${it.d ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-white border-slate-300'}">${it.d ? '✓' : ''}</span>
+                <span class="font-medium">${it.t}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleSalesItem(si, ii) {
+      salesSteps[si].items[ii].d = !salesSteps[si].items[ii].d;
+      renderSalesSteps();
+    }
+
+    function toggleCheckInGPS() {
+      checkedInGPS = !checkedInGPS;
+      const now = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('att-status').innerHTML = checkedInGPS
+        ? `<span class="text-emerald-600">Đã Check-in lúc ${now} ✓</span>`
+        : 'Chưa Check-in hôm nay';
+      document.getElementById('att-btn').innerHTML = checkedInGPS
+        ? '<i data-lucide="log-out" class="w-4 h-4"></i><span>Check-out kết ca</span>'
+        : '<i data-lucide="map-pin" class="w-4 h-4"></i><span>Check-in GPS 1 chạm</span>';
+      lucide.createIcons();
+      showToast(checkedInGPS ? `Check-in GPS thành công (${now})` : 'Đã Check-out kết ca');
+    }
+
+    // ROLE SWITCHER
+    function setRole(r) {
+      role = r;
+      showInc = !userSettings.hideIncomeDefault;
+      document.querySelectorAll('.role-pill').forEach(btn => {
+        const active = btn.dataset.role === r;
+        btn.className = active
+          ? 'role-pill px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-900 text-white transition-all'
+          : 'role-pill px-2.5 py-1 rounded-full text-[11px] font-semibold text-muted hover:text-ink hover:bg-slate-100 transition-all';
+      });
+
+      const u = ROLES[r];
+      // Update Header, Sidebar Footer & User Dropdown
+      document.getElementById('hdr-user-avatar').textContent = u.initials;
+      document.getElementById('hdr-user-name').textContent = u.shortName;
+      document.getElementById('hdr-user-role').textContent = u.title;
+      document.getElementById('dd-user-avatar').textContent = u.initials;
+      document.getElementById('dd-user-name').textContent = u.fullName;
+      document.getElementById('dd-user-title').textContent = u.title;
+      document.getElementById('dd-user-email').textContent = u.email;
+      document.getElementById('sb-role-avatar').textContent = u.initials;
+      document.getElementById('sb-role-name').textContent = u.fullName;
+      const rbacLabel = { ceo: 'Toàn quyền CEO', live: 'Quyền Trợ Live', ops: 'Quyền Vận hành', accounting: 'Quyền Kế toán' }[r];
+      document.getElementById('sb-role-rbac').textContent = `RBAC: ${rbacLabel}`;
+
+      // Update Home Overview
+      document.getElementById('ov-kpi-num').textContent = `${u.kpi}%`;
+      document.getElementById('ov-kpi-sub').textContent = u.kpiSub;
+      document.getElementById('ov-kpi-ring').style.strokeDashoffset = 163.36 - (163.36 * u.kpi / 100);
+      document.getElementById('ov-score-text').textContent = u.scoreText;
+      document.getElementById('ov-score-dot').className = `w-2.5 h-2.5 rounded-full ${u.dot}`;
+
+      renderIncome();
+      renderSidebar();
+      if (currentApp === 'analytics') checkAnalyticsAccess();
+      else if (currentApp !== 'home') openApp(currentApp);
+    }
+
+    function renderIncome() {
+      document.getElementById('ov-income').textContent = showInc ? ROLES[role].income : '******';
+      document.getElementById('ov-eye-icon').setAttribute('data-lucide', showInc ? 'eye-off' : 'eye');
+      lucide.createIcons();
+    }
+    function toggleIncome() { showInc = !showInc; renderIncome(); }
+
+    // USER ACCOUNT MODALS
+    function openProfileModal(isEdit) {
+      closeAllPopovers();
+      const u = ROLES[role];
+      openModal('Thông tin cá nhân', `
+        <div class="space-y-4">
+          <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
+            <div class="w-12 h-12 rounded-2xl bg-slate-900 text-white font-extrabold text-sm flex items-center justify-center shrink-0">${u.initials}</div>
+            <div>
+              <div class="text-sm font-extrabold text-ink">${u.fullName}</div>
+              <div class="text-xs font-semibold text-indigo-600">${u.title} · ${u.empId}</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <div class="p-2.5 rounded-xl bg-slate-50"><div class="text-[10px] text-muted">Bộ phận</div><div class="font-bold text-ink mt-0.5">${u.dept}</div></div>
+            <div class="p-2.5 rounded-xl bg-slate-50"><div class="text-[10px] text-muted">Ngày gia nhập</div><div class="font-bold text-ink mt-0.5">${u.joinDate}</div></div>
+          </div>
+          ${isEdit ? `
+            <form onsubmit="saveProfile(event)" class="space-y-2.5">
+              <div>
+                <label class="text-[11px] font-semibold text-muted">Email</label>
+                <input id="edit-email" type="email" value="${u.email}" required class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-ink focus:outline-none focus:border-indigo-500" />
+              </div>
+              <div>
+                <label class="text-[11px] font-semibold text-muted">Số điện thoại</label>
+                <input id="edit-phone" type="text" value="${u.phone}" required class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-ink focus:outline-none focus:border-indigo-500" />
+              </div>
+              <div class="flex gap-2 pt-1">
+                <button type="button" onclick="openProfileModal(false)" class="flex-1 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">Hủy</button>
+                <button type="submit" class="flex-1 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Lưu</button>
+              </div>
+            </form>
+          ` : `
+            <div class="space-y-2 text-xs">
+              <div class="flex justify-between py-1.5 border-b border-slate-100"><span class="text-muted">Email</span><span class="font-semibold text-ink">${u.email}</span></div>
+              <div class="flex justify-between py-1.5"><span class="text-muted">Số điện thoại</span><span class="font-semibold text-ink">${u.phone}</span></div>
+            </div>
+            <button onclick="openProfileModal(true)" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all">Chỉnh sửa</button>
+          `}
+        </div>
+      `);
+    }
+
+    function saveProfile(e) {
+      e.preventDefault();
+      ROLES[role].email = document.getElementById('edit-email').value.trim();
+      ROLES[role].phone = document.getElementById('edit-phone').value.trim();
+      document.getElementById('dd-user-email').textContent = ROLES[role].email;
+      openProfileModal(false);
+      showToast('Đã cập nhật thông tin cá nhân');
+    }
+
+    function openPasswordModal() {
+      closeAllPopovers();
+      const field = (id, label, onInp = '') => `
+        <div>
+          <label class="text-[11px] font-semibold text-muted">${label}</label>
+          <div class="relative mt-1">
+            <input id="${id}" type="password" ${onInp} required class="w-full pl-3 pr-9 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-ink focus:outline-none focus:border-indigo-500" />
+            <button type="button" onclick="togglePwdField('${id}')" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-ink">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>`;
+      openModal('Đổi mật khẩu', `
+        <form onsubmit="submitPassword(event)" class="space-y-3">
+          ${field('pwd-cur', 'Mật khẩu cũ')}
+          ${field('pwd-new', 'Mật khẩu mới (tối thiểu 6 ký tự)', 'oninput="updatePwdStrength(this.value)"')}
+          <div class="space-y-1">
+            <div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden"><div id="pwd-bar" class="h-full w-0 bg-slate-300 transition-all"></div></div>
+            <div id="pwd-str" class="text-[10px] font-semibold text-muted">Độ mạnh mật khẩu</div>
+          </div>
+          ${field('pwd-cfm', 'Xác nhận mật khẩu mới')}
+          <div id="pwd-err" class="hidden text-[11px] font-semibold text-rose-600"></div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-all">Cập nhật mật khẩu</button>
+        </form>
+      `);
+    }
+
+    function togglePwdField(id) {
+      const inp = document.getElementById(id);
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function updatePwdStrength(val) {
+      const bar = document.getElementById('pwd-bar');
+      const txt = document.getElementById('pwd-str');
+      let score = 0;
+      if (val.length >= 6) score++;
+      if (/[A-Z]/.test(val) || /[0-9]/.test(val)) score++;
+      if (val.length >= 10 || /[^A-Za-z0-9]/.test(val)) score++;
+      const map = [
+        { w: '0%', c: 'bg-slate-300', t: 'Độ mạnh mật khẩu' },
+        { w: '33%', c: 'bg-rose-500', t: 'Yếu' },
+        { w: '66%', c: 'bg-amber-500', t: 'Trung bình' },
+        { w: '100%', c: 'bg-emerald-500', t: 'Mạnh' }
+      ][val.length ? Math.max(1, score) : 0];
+      bar.className = `h-full transition-all ${map.c}`;
+      bar.style.width = map.w;
+      txt.textContent = map.t;
+    }
+
+    function submitPassword(e) {
+      e.preventDefault();
+      const nw = document.getElementById('pwd-new').value;
+      const cf = document.getElementById('pwd-cfm').value;
+      const err = document.getElementById('pwd-err');
+      if (nw.length < 6) { err.textContent = 'Mật khẩu mới phải từ 6 ký tự trở lên.'; err.classList.remove('hidden'); return; }
+      if (nw !== cf) { err.textContent = 'Mật khẩu xác nhận chưa khớp.'; err.classList.remove('hidden'); return; }
+      closeModal();
+      showToast('Đã đổi mật khẩu thành công');
+    }
+
+    function openSettingsModal() {
+      closeAllPopovers();
+      const row = (key, title, sub) => {
+        const on = userSettings[key];
+        return `
+          <div class="flex items-center justify-between gap-3 py-2.5">
+            <div>
+              <div class="text-xs font-bold text-ink">${title}</div>
+              <div class="text-[11px] text-muted">${sub}</div>
+            </div>
+            <button onclick="toggleSetting('${key}')" class="w-10 h-6 rounded-full p-0.5 transition-colors shrink-0 ${on ? 'bg-indigo-600' : 'bg-slate-200'}">
+              <div class="w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${on ? 'translate-x-4' : 'translate-x-0'}"></div>
+            </button>
+          </div>`;
+      };
+      openModal('Cài đặt & Bảo mật', `
+        <div class="divide-y divide-slate-100">
+          ${row('twoFA', 'Xác thực 2FA', 'Yêu cầu mã OTP khi đăng nhập thiết bị mới')}
+          ${row('hideIncomeDefault', 'Ẩn thu nhập mặc định', 'Tự động che thu nhập trên thẻ Home')}
+          ${row('notifyLive', 'Thông báo ca Live', 'Nhắc lịch 15 phút trước khi lên sóng')}
+        </div>
+      `);
+    }
+
+    function toggleSetting(key) {
+      userSettings[key] = !userSettings[key];
+      if (key === 'hideIncomeDefault') { showInc = !userSettings.hideIncomeDefault; renderIncome(); }
+      openSettingsModal();
+      showToast('Đã lưu cài đặt');
+    }
+
+    function logout() {
+      closeAllPopovers();
+      document.getElementById('login-screen').classList.remove('hidden');
+    }
+
+    function loginWithRole(r) {
+      setRole(r);
+      openApp('home');
+      document.getElementById('login-screen').classList.add('hidden');
+      showToast(`Chào mừng ${ROLES[r].fullName}`);
+    }
+
+    function submitLoginForm(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const matched = Object.keys(ROLES).find(k => ROLES[k].email.toLowerCase() === email) || 'ceo';
+      loginWithRole(matched);
+    }
+
+    // HOME TABS
+    function switchHomeTab(t) {
+      homeTab = t;
+      document.querySelectorAll('.home-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`panel-${t}`).classList.remove('hidden');
+      document.querySelectorAll('.home-tab').forEach(btn => {
+        const active = btn.dataset.tab === t;
+        btn.className = active
+          ? 'home-tab shrink-0 px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white transition-all flex items-center gap-1.5'
+          : 'home-tab shrink-0 px-4 py-2 rounded-xl text-xs font-semibold text-muted hover:text-ink hover:bg-slate-50 transition-all flex items-center gap-1.5';
+      });
+      lucide.createIcons();
+    }
+
+    function submitCheckin(e) {
+      e.preventDefault();
+      const inp = document.getElementById('checkin-input');
+      if (!inp.value.trim()) return;
+      inp.value = '';
+      document.getElementById('checkin-status').innerHTML = '<span class="text-emerald-600 font-bold">Đã check-in ✓</span>';
+      showToast('Đã ghi nhận check-in hôm nay');
+    }
+
+    // 12 DNA
+    function renderDNA() {
+      document.getElementById('dna-grid').innerHTML = DNA.map((d, i) => `
+        <button onclick="openDNAModal(${i})" class="bg-white rounded-2xl border border-slate-200/80 hover:border-indigo-300 shadow-bento p-4 text-left transition-all group flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between w-full">
+            <span class="text-[11px] font-extrabold text-slate-400 group-hover:text-indigo-600">${d.num}</span>
+            <i data-lucide="${d.icon}" class="w-4 h-4 text-slate-400 group-hover:text-indigo-600 transition-colors"></i>
+          </div>
+          <div class="text-xs sm:text-sm font-bold text-ink leading-snug">${d.title}</div>
+        </button>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function openDNAModal(i) {
+      const d = DNA[i];
+      openModal(`DNA ${d.num} — ${d.title}`, `<p class="text-slate-700 font-medium">${d.sub}</p>`);
+    }
+
+    function openManifestoModal() {
+      openModal('Tuyên ngôn người FLYG', `
+        <div class="space-y-3 text-xs sm:text-sm text-slate-700">
+          <p class="font-extrabold text-ink text-base">Làm đúng trước khi làm lớn.</p>
+          <p>Chúng tôi không tìm người hoàn hảo. Chúng tôi tìm những người muốn trở nên tốt hơn mỗi ngày.</p>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1 font-semibold text-ink">
+            <div>• ĐẠO ĐỨC giúp ta đi xa.</div>
+            <div>• TRÍ TUỆ giúp ta đi đúng.</div>
+            <div>• NGHỊ LỰC giúp ta đi đến cùng.</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100 space-y-1 font-semibold text-indigo-950">
+            <div>Chúng tôi chọn:</div>
+            <div>• DANH DỰ hơn DOANH SỐ.</div>
+            <div>• GIẢI PHÁP hơn ĐỔ LỖI.</div>
+            <div>• TIẾN BỘ hơn SỰ DỄ CHỊU.</div>
+          </div>
+          <p>Nếu bạn chỉ cần một công việc, FlyG có thể không phù hợp. Nếu bạn muốn xây một sự nghiệp và trở thành phiên bản tốt hơn của chính mình, <strong>CHÀO MỪNG BẠN ĐẾN FLYG.</strong></p>
+        </div>
+      `);
+    }
+
+    function toggleDNACommit() {
+      dnaCommitted = !dnaCommitted;
+      const btn = document.getElementById('dna-commit-btn');
+      btn.className = dnaCommitted
+        ? 'px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold transition-all flex items-center gap-2 shadow-sm'
+        : 'px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-all flex items-center gap-2 shadow-sm';
+      btn.innerHTML = dnaCommitted
+        ? '<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>Đã cam kết 12 DNA FLYG</span>'
+        : '<i data-lucide="check" class="w-4 h-4"></i><span>Tôi đã đọc &amp; Cam kết 12 DNA</span>';
+      lucide.createIcons();
+      if (dnaCommitted) showToast('Đã xác nhận cam kết 12 DNA FLYG');
+    }
+
+    // 5 FLOORS
+    const BADGE_CLS = {
+      green: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+      amber: 'bg-amber-50 text-amber-700 border-amber-200',
+      orange: 'bg-orange-50 text-orange-700 border-orange-200',
+      red: 'bg-rose-50 text-rose-700 border-rose-200'
+    };
+
+    function selectFloor(f) {
+      floor = f;
+      openRuleIdx = null;
+      document.querySelectorAll('.floor-pill').forEach(btn => {
+        const active = Number(btn.dataset.floor) === f;
+        btn.className = active
+          ? 'floor-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border bg-slate-900 text-white border-slate-900 transition-all flex items-center gap-1.5'
+          : 'floor-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border bg-white text-muted border-slate-200/80 hover:text-ink transition-all flex items-center gap-1.5';
+      });
+      renderFloor();
+    }
+
+    function renderFloor() {
+      const chkWrap = document.getElementById('floor-checklist-wrap');
+      if (floor === 3 || floor === 5) {
+        chkWrap.classList.remove('hidden');
+        const obj = floor === 3 ? liveChips : f5Chips;
+        const keys = Object.keys(obj);
+        const done = keys.filter(k => obj[k]).length;
+        const title = floor === 3 ? 'Checklist 60s trước Live' : 'Nguyên tắc 30s rời tầng';
+        chkWrap.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-ink">${title}</span>
+            <span class="text-[11px] font-bold ${done === keys.length ? 'text-emerald-600' : 'text-indigo-600'}">${done}/${keys.length}</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${keys.map(k => `
+              <button onclick="toggleChip(${floor}, '${k}')" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition-all ${obj[k] ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
+                ${k}${obj[k] ? ' ✓' : ''}
+              </button>
+            `).join('')}
+          </div>`;
+      } else {
+        chkWrap.classList.add('hidden');
+      }
+
+      document.getElementById('floor-rules-list').innerHTML = FLOORS[floor].map((r, i) => {
+        const isOpen = openRuleIdx === i;
+        return `
+          <div>
+            <button onclick="toggleRule(${i})" class="w-full px-4 py-3.5 flex items-center justify-between gap-3 hover:bg-slate-50/80 transition-colors text-left">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="text-[11px] font-bold text-slate-400 w-5 shrink-0">${r.n}</span>
+                <span class="text-xs sm:text-sm font-semibold text-ink truncate">${r.t}</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${BADGE_CLS[r.c]}">${r.b}</span>
+                <i data-lucide="${isOpen ? 'chevron-up' : 'chevron-down'}" class="w-3.5 h-3.5 text-slate-400"></i>
+              </div>
+            </button>
+            ${isOpen ? `<div class="px-4 pb-3.5 pl-12 text-xs text-muted leading-relaxed animate-in">${r.d}</div>` : ''}
+          </div>`;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function toggleRule(i) { openRuleIdx = openRuleIdx === i ? null : i; renderFloor(); }
+    function toggleChip(f, k) {
+      if (f === 3) liveChips[k] = !liveChips[k];
+      else f5Chips[k] = !f5Chips[k];
+      renderFloor();
+    }
+
+    // THI ĐUA & QUỸ
+    function renderPrinciples() {
+      document.getElementById('principles-chips').innerHTML = PRINCIPLES.map((p, i) => `
+        <button onclick="selectPrinciple(${i})" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition-all ${activePrinciple === i ? 'bg-slate-900 text-white border-slate-900' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
+          ${p.t}
+        </button>
+      `).join('');
+      document.getElementById('principle-callout').textContent = PRINCIPLES[activePrinciple].d;
+    }
+    function selectPrinciple(i) { activePrinciple = i; renderPrinciples(); }
+
+    function openLedgerModal() {
+      openModal('Lịch sử Thu / Chi — Quỹ Người Giàu', `
+        <div class="divide-y divide-slate-100 text-xs">
+          <div class="py-2.5 flex justify-between"><div><div class="font-bold text-ink">Thưởng team 0đ Tầng 3</div><div class="text-[11px] text-muted">25/12</div></div><span class="font-bold text-rose-600">-500.000đ</span></div>
+          <div class="py-2.5 flex justify-between"><div><div class="font-bold text-ink">Đóng góp tự nguyện T12</div><div class="text-[11px] text-muted">20/12</div></div><span class="font-bold text-emerald-600">+1.600.000đ</span></div>
+          <div class="py-2.5 flex justify-between"><div><div class="font-bold text-ink">Trà chiều sau Mega Live</div><div class="text-[11px] text-muted">13/12</div></div><span class="font-bold text-rose-600">-300.000đ</span></div>
+          <div class="py-2.5 flex justify-between"><div><div class="font-bold text-ink">Số dư chuyển kỳ</div><div class="text-[11px] text-muted">01/12</div></div><span class="font-bold text-emerald-600">+4.000.000đ</span></div>
+        </div>
+      `);
+    }
+
+    // ANALYTICS (CEO ONLY)
+    function checkAnalyticsAccess() {
+      const isCEO = role === 'ceo';
+      document.getElementById('analytics-body').classList.toggle('hidden', !isCEO);
+      document.getElementById('analytics-locked').classList.toggle('hidden', isCEO);
+      if (isCEO) setTimeout(initCharts, 40);
+      lucide.createIcons();
+    }
+
+    function setPeriod(p) {
+      document.querySelectorAll('.period-pill').forEach(btn => {
+        const active = btn.dataset.period === p;
+        btn.className = active
+          ? 'period-pill px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white transition-all'
+          : 'period-pill px-3 py-1.5 rounded-lg text-xs font-semibold text-muted hover:text-ink transition-all';
+      });
+      const d = PERIODS[p];
+      document.getElementById('an-gmv').textContent = d.gmv;
+      document.getElementById('an-gmv-sub').textContent = d.gmvSub;
+      document.getElementById('an-comm').textContent = d.comm;
+      document.getElementById('an-comm-sub').textContent = d.commSub;
+      document.getElementById('an-kpi').textContent = d.kpi;
+      document.getElementById('an-risk').innerHTML = `<span>${d.risk}</span><span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>`;
+    }
+
+    function initCharts() {
+      const lCtx = document.getElementById('lineChart').getContext('2d');
+      if (lineChartInst) lineChartInst.destroy();
+      lineChartInst = new Chart(lCtx, {
+        type: 'line',
+        data: {
+          labels: ['22/12', '23/12', '24/12', '25/12', '26/12', '27/12', '28/12'],
+          datasets: [
+            { label: 'Live (Tr)', data: [42, 55, 68, 84, 51, 76, 62], borderColor: '#4F46E5', backgroundColor: 'rgba(79,70,229,0.08)', borderWidth: 2.5, tension: 0.35, fill: true, pointRadius: 3 },
+            { label: 'Video (Tr)', data: [18, 22, 26, 31, 29, 34, 28], borderColor: '#10B981', borderWidth: 2, tension: 0.35, pointRadius: 3 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: 'top', align: 'end', labels: { boxWidth: 8, usePointStyle: true, font: { family: 'Inter', size: 11 } } } },
+          scales: { y: { beginAtZero: true, grid: { color: '#F1F5F9' }, ticks: { font: { size: 10 } } }, x: { grid: { display: false }, ticks: { font: { size: 10 } } } }
+        }
+      });
+
+      const dCtx = document.getElementById('doughnutChart').getContext('2d');
+      if (doughnutChartInst) doughnutChartInst.destroy();
+      doughnutChartInst = new Chart(dCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Robot hút bụi', 'Lọc không khí', 'Nồi chiên', 'Đèn & Khóa'],
+          datasets: [{ data: [42, 26, 19, 13], backgroundColor: ['#0F172A', '#4F46E5', '#10B981', '#F59E0B'], borderWidth: 0 }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, cutout: '68%',
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 8, usePointStyle: true, font: { family: 'Inter', size: 10 } } } }
+        }
+      });
+    }
+
+    function filterTeam(dept) {
+      document.querySelectorAll('.dept-pill').forEach(btn => {
+        const active = btn.dataset.dept === dept;
+        btn.className = active
+          ? 'dept-pill px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-ink shadow-xs transition-all'
+          : 'dept-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold text-muted hover:text-ink transition-all';
+      });
+      const rows = dept === 'all' ? TEAM : TEAM.filter(t => t.dept === dept);
+      document.getElementById('team-tbody').innerHTML = rows.map(m => `
+        <tr class="hover:bg-slate-50/70">
+          <td class="py-3 px-4 font-bold text-ink">${m.name}</td>
+          <td class="py-3 px-4 text-muted">${m.deptLabel}</td>
+          <td class="py-3 px-4 w-36">
+            <div class="flex items-center gap-2">
+              <div class="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full ${m.kpi >= 90 ? 'bg-emerald-500' : 'bg-indigo-600'} rounded-full" style="width:${Math.min(m.kpi, 100)}%"></div></div>
+              <span class="font-bold text-ink w-8 text-right">${m.kpi}%</span>
+            </div>
+          </td>
+          <td class="py-3 px-4 font-semibold text-ink">${m.score}đ</td>
+          <td class="py-3 px-4 text-right"><span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${m.sCls}">${m.status}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    // MODAL & TOAST
+    function openModal(title, html) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = html;
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeModal() { document.getElementById('modal-backdrop').classList.add('hidden'); }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      el.classList.remove('translate-y-16', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('translate-y-16', 'opacity-0'), 2400);
+    }
+
+    // INIT
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDNA();
+      selectFloor(1);
+      renderPrinciples();
+      setPeriod('month');
+      filterTeam('all');
+      setRole('ceo');
+      switchHomeTab('overview');
+      openApp('home');
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
