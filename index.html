@@ -25,7 +25,7 @@
             canvas: '#F8FAFC',
             ink: '#0F172A',
             muted: '#64748B',
-            accent: '#4F46E5',
+            accent: '#0EA5E9',
           },
           boxShadow: {
             bento: '0 1px 2px 0 rgba(15, 23, 42, 0.03), 0 4px 14px -2px rgba(15, 23, 42, 0.04)',
@@ -57,7 +57,7 @@
     .ring-circle { transition: stroke-dashoffset 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
   </style>
 </head>
-<body class="min-h-screen flex flex-col font-sans text-ink selection:bg-indigo-100 selection:text-indigo-900 pb-16">
+<body class="min-h-screen flex flex-col font-sans text-ink selection:bg-sky-100 selection:text-sky-900 pb-16">
 
   <!-- ========================================================================= -->
   <!-- 1. STICKY FULL-WIDTH HEADER (60px)                                        -->
@@ -68,29 +68,62 @@
       <!-- LEFT: Single App Switcher (Top-Left Corner) + Divider + Company Logo -->
       <div class="flex items-center gap-3 sm:gap-3.5 min-w-0">
         <!-- App Switcher Trigger (Far Left) -> Opens Left Sidebar Drawer -->
-        <button id="app-switcher-btn" onclick="toggleSidebar(event)" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100/90 hover:bg-slate-200/70 border border-slate-200/80 text-xs font-semibold text-ink transition-all shrink-0">
-          <i data-lucide="layout-grid" class="w-4 h-4 text-indigo-600"></i>
+        <button id="app-switcher-btn" onclick="toggleSidebar(event)" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-sky-50/90 hover:bg-sky-100/80 border border-sky-200/80 text-xs font-semibold text-ink transition-all shrink-0">
+          <i data-lucide="layout-grid" class="w-4 h-4 text-sky-600"></i>
           <span id="current-app-label" class="font-bold text-ink">Home</span>
-          <i id="app-switcher-chevron" data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200"></i>
+          <i id="app-switcher-chevron" data-lucide="chevron-down" class="w-3.5 h-3.5 text-sky-500 transition-transform duration-200"></i>
         </button>
 
         <!-- Vertical 1px Divider -->
         <div class="h-6 w-px bg-slate-200 shrink-0"></div>
 
-        <!-- Logo & Brand Name -->
-        <button onclick="openApp('home')" class="flex items-center gap-2.5 group shrink-0 text-left focus:outline-none">
-          <div class="w-9 h-9 rounded-[10px] bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-sm group-hover:shadow-md transition-all">
-            <!-- Sharp Wing / F SVG Emblem -->
-            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 19L19 5" />
-              <path d="M7 5h12v12" />
-              <path d="M5 12h7" />
-            </svg>
-          </div>
-          <div class="leading-none">
-            <div class="text-[15px] font-extrabold tracking-tight text-ink group-hover:text-indigo-600 transition-colors">FLYG</div>
-            <div class="text-[9px] font-bold tracking-[0.14em] text-muted uppercase mt-0.5">AI LIVING HOUSE</div>
-          </div>
+        <!-- FLY ENTERTAINMENT Crystal Low-Poly Logo -->
+        <button onclick="openApp('home')" class="flex items-center group shrink-0 text-left focus:outline-none py-1">
+          <svg class="h-10 w-auto drop-shadow-[0_1px_4px_rgba(14,165,233,0.28)] group-hover:scale-[1.02] transition-transform" viewBox="0 0 190 78" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="FLY ENTERTAINMENT">
+            <defs>
+              <linearGradient id="flyFacet1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#E0F7FF" />
+                <stop offset="48%" stop-color="#38BDF8" />
+                <stop offset="100%" stop-color="#0284C7" />
+              </linearGradient>
+              <linearGradient id="flyFacet2" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0%" stop-color="#0EA5E9" />
+                <stop offset="55%" stop-color="#7DD3FC" />
+                <stop offset="100%" stop-color="#E0F2FE" />
+              </linearGradient>
+              <linearGradient id="flyTextGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1E6091" />
+                <stop offset="100%" stop-color="#1D4ED8" />
+              </linearGradient>
+            </defs>
+            <!-- Letter F (Crystal Low-Poly) -->
+            <g stroke="#1E6091" stroke-width="1.35" stroke-linejoin="round">
+              <path d="M12 6 H58 V20 H30 V29 H53 V43 H30 V57 H12 Z" fill="url(#flyFacet1)" />
+              <polygon points="12,6 38,6 24,25 12,20" fill="#BAE6FD" opacity="0.7" stroke="none" />
+              <polygon points="38,6 58,6 58,20 30,20" fill="#E0F2FE" opacity="0.65" stroke="none" />
+              <polygon points="12,20 30,29 53,29 30,43 12,46" fill="#38BDF8" opacity="0.45" stroke="none" />
+              <polygon points="12,46 30,43 30,57 12,57" fill="#0284C7" opacity="0.35" stroke="none" />
+              <path d="M12 6 H58 V20 H30 V29 H53 V43 H30 V57 H12 Z" fill="none" />
+            </g>
+            <!-- Letter L (Crystal Low-Poly) -->
+            <g stroke="#1E6091" stroke-width="1.35" stroke-linejoin="round">
+              <path d="M67 6 H85 V43 H111 V57 H67 Z" fill="url(#flyFacet2)" />
+              <polygon points="67,6 85,6 76,30 67,24" fill="#7DD3FC" opacity="0.7" stroke="none" />
+              <polygon points="85,6 85,43 67,57 76,30" fill="#0284C7" opacity="0.48" stroke="none" />
+              <polygon points="85,43 111,43 111,57 67,57" fill="#0EA5E9" opacity="0.55" stroke="none" />
+              <path d="M67 6 H85 V43 H111 V57 H67 Z" fill="none" />
+            </g>
+            <!-- Letter Y (Crystal Low-Poly) -->
+            <g stroke="#1E6091" stroke-width="1.35" stroke-linejoin="round">
+              <path d="M106 6 H128 L141 27 L154 6 H176 L151 39 V57 H131 V39 Z" fill="url(#flyFacet2)" />
+              <polygon points="106,6 128,6 141,27 131,39" fill="#E0F2FE" opacity="0.75" stroke="none" />
+              <polygon points="154,6 176,6 151,39 141,27" fill="#F0F9FF" opacity="0.82" stroke="none" />
+              <polygon points="131,39 151,39 151,57 131,57" fill="#38BDF8" opacity="0.5" stroke="none" />
+              <path d="M106 6 H128 L141 27 L154 6 H176 L151 39 V57 H131 V39 Z" fill="none" />
+            </g>
+            <!-- ENTERTAINMENT Subtitle -->
+            <text x="94" y="73" text-anchor="middle" fill="url(#flyTextGrad)" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" letter-spacing="3.5">ENTERTAINMENT</text>
+          </svg>
         </button>
       </div>
 
@@ -107,11 +140,11 @@
           <div id="notif-menu" onclick="event.stopPropagation()" class="hidden absolute right-0 mt-2.5 w-72 sm:w-80 bg-white rounded-2xl border border-slate-200 shadow-float p-2.5 z-50 animate-drop">
             <div class="flex items-center justify-between px-2 py-1.5 mb-1 border-b border-slate-100">
               <span class="text-xs font-bold text-ink">Thông báo</span>
-              <button onclick="markAllRead()" class="text-[11px] font-semibold text-indigo-600 hover:underline">Đã đọc</button>
+              <button onclick="markAllRead()" class="text-[11px] font-semibold text-sky-600 hover:underline">Đã đọc</button>
             </div>
             <div class="space-y-1 text-xs">
               <div class="p-2.5 rounded-xl hover:bg-slate-50 transition-colors flex gap-2.5">
-                <span class="w-2 h-2 rounded-full bg-indigo-500 mt-1.5 shrink-0"></span>
+                <span class="w-2 h-2 rounded-full bg-sky-500 mt-1.5 shrink-0"></span>
                 <div>
                   <div class="font-semibold text-ink">Ca Live tối 20:00 sẵn sàng</div>
                   <div class="text-[11px] text-muted mt-0.5">Nhớ tick Checklist 60s trước khi lên sóng.</div>
@@ -139,7 +172,7 @@
         <div class="relative">
           <button onclick="toggleUserMenu(event)" class="flex items-center gap-2.5 pl-1 pr-1 sm:pr-2.5 py-1 rounded-full hover:bg-slate-100 transition-colors border border-transparent hover:border-slate-200/80" title="Tài khoản">
             <div class="relative shrink-0">
-              <div id="hdr-user-avatar" class="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-600 to-violet-600 text-white text-xs font-extrabold flex items-center justify-center ring-2 ring-indigo-100">DD</div>
+              <div id="hdr-user-avatar" class="w-8 h-8 rounded-full bg-gradient-to-br from-sky-400 to-blue-600 text-white text-xs font-extrabold flex items-center justify-center ring-2 ring-sky-100">DD</div>
               <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white"></span>
             </div>
             <div class="hidden sm:block text-left leading-tight">
@@ -152,10 +185,10 @@
           <!-- User Dropdown -->
           <div id="user-menu" onclick="event.stopPropagation()" class="hidden absolute right-0 mt-2.5 w-64 bg-white rounded-2xl border border-slate-200 shadow-float p-2 z-50 animate-drop">
             <div class="px-2.5 py-2.5 flex items-center gap-3 border-b border-slate-100 mb-1.5">
-              <div id="dd-user-avatar" class="w-10 h-10 rounded-full bg-slate-900 text-white text-xs font-extrabold flex items-center justify-center shrink-0">DD</div>
+              <div id="dd-user-avatar" class="w-10 h-10 rounded-full bg-gradient-to-br from-sky-500 to-blue-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0">DD</div>
               <div class="min-w-0">
                 <div id="dd-user-name" class="text-xs font-bold text-ink truncate">Đinh Xuân Dương</div>
-                <div id="dd-user-title" class="text-[11px] font-semibold text-indigo-600 truncate">Founder &amp; CEO</div>
+                <div id="dd-user-title" class="text-[11px] font-semibold text-sky-600 truncate">Founder &amp; CEO</div>
                 <div id="dd-user-email" class="text-[10px] text-muted truncate">duong.dx@flyg.vn</div>
               </div>
             </div>
@@ -197,13 +230,11 @@
     <!-- Sidebar Header -->
     <div class="h-[60px] px-4 border-b border-slate-100 flex items-center justify-between shrink-0">
       <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-[9px] bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center shadow-xs">
-          <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 19L19 5" /><path d="M7 5h12v12" /><path d="M5 12h7" />
-          </svg>
+        <div class="w-9 h-9 rounded-[10px] bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center shadow-xs">
+          <span class="text-white font-black text-xs tracking-tight">FLY</span>
         </div>
         <div class="leading-none">
-          <div class="text-xs font-extrabold text-ink">Ứng dụng FLYG</div>
+          <div class="text-xs font-extrabold text-ink">FLY Entertainment</div>
           <div class="text-[10px] font-medium text-muted mt-0.5">Chọn phân hệ làm việc</div>
         </div>
       </div>
@@ -270,10 +301,10 @@
             <div class="relative w-16 h-16 shrink-0">
               <svg class="w-full h-full -rotate-90" viewBox="0 0 64 64">
                 <circle cx="32" cy="32" r="26" fill="none" stroke="#F1F5F9" stroke-width="6"></circle>
-                <circle id="ov-kpi-ring" class="ring-circle" cx="32" cy="32" r="26" fill="none" stroke="#4F46E5" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="26"></circle>
+                <circle id="ov-kpi-ring" class="ring-circle" cx="32" cy="32" r="26" fill="none" stroke="#0EA5E9" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="26"></circle>
               </svg>
               <div class="absolute inset-0 flex items-center justify-center">
-                <i data-lucide="target" class="w-4 h-4 text-indigo-600"></i>
+                <i data-lucide="target" class="w-4 h-4 text-sky-600"></i>
               </div>
             </div>
           </div>
@@ -296,7 +327,7 @@
           <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento p-5 flex flex-col justify-between">
             <div class="flex items-center justify-between">
               <span class="text-xs font-medium text-muted">Điểm thi đua tháng</span>
-              <button onclick="switchHomeTab('fund')" class="text-[11px] font-semibold text-indigo-600 hover:underline">Chi tiết</button>
+              <button onclick="switchHomeTab('fund')" class="text-[11px] font-semibold text-sky-600 hover:underline">Chi tiết</button>
             </div>
             <div class="mt-2">
               <div class="flex items-center gap-2">
@@ -313,17 +344,17 @@
           <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento p-5 space-y-4">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-ink">3 Gốc rễ &amp; 3 Lựa chọn</span>
-              <button onclick="switchHomeTab('dna')" class="text-[11px] font-semibold text-indigo-600 hover:underline">12 DNA →</button>
+              <button onclick="switchHomeTab('dna')" class="text-[11px] font-semibold text-sky-600 hover:underline">12 DNA →</button>
             </div>
             <div class="flex flex-wrap gap-2">
               <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70 text-xs font-bold">Đạo đức</span>
-              <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/70 text-xs font-bold">Trí tuệ</span>
+              <span class="px-3 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200/70 text-xs font-bold">Trí tuệ</span>
               <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200/70 text-xs font-bold">Nghị lực</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <div class="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-center text-xs font-bold text-ink">Danh dự <span class="text-indigo-600">&gt;</span> Doanh số</div>
-              <div class="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-center text-xs font-bold text-ink">Giải pháp <span class="text-indigo-600">&gt;</span> Đổ lỗi</div>
-              <div class="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-center text-xs font-bold text-ink">Tiến bộ <span class="text-indigo-600">&gt;</span> Dễ chịu</div>
+              <div class="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-center text-xs font-bold text-ink">Danh dự <span class="text-sky-600">&gt;</span> Doanh số</div>
+              <div class="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-center text-xs font-bold text-ink">Giải pháp <span class="text-sky-600">&gt;</span> Đổ lỗi</div>
+              <div class="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-center text-xs font-bold text-ink">Tiến bộ <span class="text-sky-600">&gt;</span> Dễ chịu</div>
             </div>
           </div>
 
@@ -333,8 +364,8 @@
               <span id="checkin-status" class="text-[11px] font-medium text-muted">Chưa check-in</span>
             </div>
             <form onsubmit="submitCheckin(event)" class="flex items-center gap-2">
-              <input id="checkin-input" type="text" placeholder="Hôm nay bạn làm gì để FlyG tốt hơn hôm qua?" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all" />
-              <button type="submit" class="w-10 h-10 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shrink-0 transition-colors shadow-sm" title="Gửi">
+              <input id="checkin-input" type="text" placeholder="Hôm nay bạn làm gì để FlyG tốt hơn hôm qua?" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all" />
+              <button type="submit" class="w-10 h-10 rounded-xl bg-sky-600 hover:bg-sky-700 text-white flex items-center justify-center shrink-0 transition-colors shadow-sm" title="Gửi">
                 <i data-lucide="send" class="w-4 h-4"></i>
               </button>
             </form>
@@ -359,7 +390,7 @@
 
         <!-- Commit Button -->
         <div class="flex justify-end pt-1">
-          <button id="dna-commit-btn" onclick="toggleDNACommit()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-all flex items-center gap-2 shadow-sm">
+          <button id="dna-commit-btn" onclick="toggleDNACommit()" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition-all flex items-center gap-2 shadow-sm">
             <i data-lucide="check" class="w-4 h-4"></i><span>Tôi đã đọc &amp; Cam kết 12 DNA</span>
           </button>
         </div>
@@ -453,7 +484,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
           <h1 class="text-lg font-extrabold tracking-tight text-ink">Thống kê &amp; Báo cáo</h1>
-          <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-bold">CEO &amp; AI</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 text-[10px] font-bold">CEO &amp; AI</span>
         </div>
         <div class="inline-flex bg-white p-1 rounded-xl border border-slate-200/80 shadow-bento self-start sm:self-auto">
           <button onclick="setPeriod('today')" data-period="today" class="period-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Hôm nay</button>
@@ -489,20 +520,20 @@
       </div>
 
       <!-- Trợ lý AI Đề xuất -->
-      <div class="bg-gradient-to-r from-indigo-50 via-violet-50/70 to-white rounded-2xl border border-indigo-200/70 p-5 space-y-2.5">
-        <div class="flex items-center gap-2 text-xs font-bold text-indigo-700">
+      <div class="bg-gradient-to-r from-sky-50 via-cyan-50/70 to-white rounded-2xl border border-sky-200/70 p-5 space-y-2.5">
+        <div class="flex items-center gap-2 text-xs font-bold text-sky-700">
           <i data-lucide="sparkles" class="w-4 h-4"></i><span>Trợ lý AI Đề xuất</span>
         </div>
         <ul class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs text-slate-700">
-          <li class="flex items-center gap-2 bg-white/80 px-3 py-2 rounded-xl border border-indigo-100">
+          <li class="flex items-center gap-2 bg-white/80 px-3 py-2 rounded-xl border border-sky-100">
             <span class="w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>
             <span class="truncate">Nhập gấp SKU Máy hút bụi A (còn 14 chiếc).</span>
           </li>
-          <li class="flex items-center gap-2 bg-white/80 px-3 py-2 rounded-xl border border-indigo-100">
+          <li class="flex items-center gap-2 bg-white/80 px-3 py-2 rounded-xl border border-sky-100">
             <span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
             <span class="truncate">Nhắc Hoàng Nam (3đ kỷ luật) giữ chuẩn phòng Live.</span>
           </li>
-          <li class="flex items-center gap-2 bg-white/80 px-3 py-2 rounded-xl border border-indigo-100">
+          <li class="flex items-center gap-2 bg-white/80 px-3 py-2 rounded-xl border border-sky-100">
             <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
             <span class="truncate">Tăng ngân sách phiên 20h (tỷ lệ chuyển đổi 4.8%).</span>
           </li>
@@ -577,7 +608,7 @@
           <h1 class="text-lg font-extrabold tracking-tight text-ink">Kinh doanh — Nhãn hàng &amp; CSKH</h1>
           <p class="text-xs text-muted mt-0.5">Kanban gọn theo dõi tiến độ booking &amp; mẫu thử.</p>
         </div>
-        <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">12 Nhãn hàng</span>
+        <span class="px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-bold">12 Nhãn hàng</span>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento p-4 space-y-3">
@@ -592,12 +623,12 @@
           </div>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento p-4 space-y-3">
-          <div class="flex items-center justify-between"><span class="text-xs font-bold text-indigo-700">Đã nhận mẫu (Tầng 1)</span><span class="text-[11px] font-bold text-indigo-400">2</span></div>
-          <div class="p-3 rounded-xl bg-indigo-50/50 border border-indigo-100 space-y-1">
+          <div class="flex items-center justify-between"><span class="text-xs font-bold text-sky-700">Đã nhận mẫu (Tầng 1)</span><span class="text-[11px] font-bold text-sky-400">2</span></div>
+          <div class="p-3 rounded-xl bg-sky-50/50 border border-sky-100 space-y-1">
             <div class="text-xs font-bold text-ink">Philips Gia dụng</div>
             <div class="text-[11px] text-muted">Máy lọc không khí • Đang test Lab</div>
           </div>
-          <div class="p-3 rounded-xl bg-indigo-50/50 border border-indigo-100 space-y-1">
+          <div class="p-3 rounded-xl bg-sky-50/50 border border-sky-100 space-y-1">
             <div class="text-xs font-bold text-ink">Ecovacs Deebot</div>
             <div class="text-[11px] text-muted">Chờ quay video ngắn T3</div>
           </div>
@@ -644,7 +675,7 @@
             <div id="att-status" class="text-2xl font-extrabold text-ink mt-1">Chưa Check-in hôm nay</div>
             <div class="text-xs text-muted mt-1">Ca hành chính: 08:30 – 17:30</div>
           </div>
-          <button id="att-btn" onclick="toggleCheckInGPS()" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition-all flex items-center justify-center gap-2 shrink-0">
+          <button id="att-btn" onclick="toggleCheckInGPS()" class="px-6 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition-all flex items-center justify-center gap-2 shrink-0">
             <i data-lucide="map-pin" class="w-4 h-4"></i><span>Check-in GPS 1 chạm</span>
           </button>
         </div>
@@ -693,29 +724,31 @@
   <!-- ========================================================================= -->
   <div id="login-screen" class="hidden fixed inset-0 z-50 bg-canvas flex items-center justify-center p-4 animate-in">
     <div class="bg-white rounded-2xl border border-slate-200/80 shadow-float w-full max-w-sm p-7 space-y-5">
-      <div class="text-center space-y-1.5">
-        <div class="w-11 h-11 rounded-[12px] bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center mx-auto shadow-sm">
-          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 19L19 5" /><path d="M7 5h12v12" /><path d="M5 12h7" />
-          </svg>
-        </div>
-        <h2 class="text-lg font-extrabold tracking-tight text-ink">FLYG AI Living House</h2>
+      <div class="text-center space-y-2">
+        <svg class="h-14 w-auto mx-auto drop-shadow-[0_2px_6px_rgba(14,165,233,0.3)]" viewBox="0 0 190 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="#1E6091" stroke-width="1.35" stroke-linejoin="round">
+            <path d="M12 6 H58 V20 H30 V29 H53 V43 H30 V57 H12 Z" fill="url(#flyFacet1)" />
+            <path d="M67 6 H85 V43 H111 V57 H67 Z" fill="url(#flyFacet2)" />
+            <path d="M106 6 H128 L141 27 L154 6 H176 L151 39 V57 H131 V39 Z" fill="url(#flyFacet2)" />
+          </g>
+          <text x="94" y="73" text-anchor="middle" fill="url(#flyTextGrad)" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" letter-spacing="3.5">ENTERTAINMENT</text>
+        </svg>
         <p class="text-xs text-muted">Đăng nhập hệ thống quản trị nội bộ</p>
       </div>
 
       <form onsubmit="submitLoginForm(event)" class="space-y-3">
-        <input id="login-email" type="email" value="duong.dx@flyg.vn" placeholder="Email công ty" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
-        <input id="login-pwd" type="password" value="••••••••" placeholder="Mật khẩu" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500" />
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all">Đăng nhập</button>
+        <input id="login-email" type="email" value="duong.dx@flyg.vn" placeholder="Email công ty" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500" />
+        <input id="login-pwd" type="password" value="••••••••" placeholder="Mật khẩu" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500" />
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition-all">Đăng nhập</button>
       </form>
 
       <div class="space-y-2.5 pt-2 border-t border-slate-100">
         <div class="text-[11px] font-semibold text-center text-muted">Đăng nhập nhanh 1 chạm</div>
         <div class="grid grid-cols-2 gap-2">
-          <button onclick="loginWithRole('ceo')" class="px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200/80 hover:border-indigo-200 text-xs font-bold text-ink transition-all">CEO Dương</button>
-          <button onclick="loginWithRole('live')" class="px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200/80 hover:border-indigo-200 text-xs font-bold text-ink transition-all">Trợ Live</button>
-          <button onclick="loginWithRole('ops')" class="px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200/80 hover:border-indigo-200 text-xs font-bold text-ink transition-all">Vận hành</button>
-          <button onclick="loginWithRole('accounting')" class="px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200/80 hover:border-indigo-200 text-xs font-bold text-ink transition-all">Kế toán</button>
+          <button onclick="loginWithRole('ceo')" class="px-3 py-2 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80 hover:border-sky-200 text-xs font-bold text-ink transition-all">CEO Dương</button>
+          <button onclick="loginWithRole('live')" class="px-3 py-2 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80 hover:border-sky-200 text-xs font-bold text-ink transition-all">Trợ Live</button>
+          <button onclick="loginWithRole('ops')" class="px-3 py-2 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80 hover:border-sky-200 text-xs font-bold text-ink transition-all">Vận hành</button>
+          <button onclick="loginWithRole('accounting')" class="px-3 py-2 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80 hover:border-sky-200 text-xs font-bold text-ink transition-all">Kế toán</button>
         </div>
       </div>
     </div>
@@ -749,11 +782,11 @@
   <script>
     // APPS CONFIG & RBAC
     const APPS = [
-      { id: 'home', name: 'Home', desc: 'Văn hóa & Nội quy', icon: 'home', color: 'text-indigo-600 bg-indigo-50', roles: ['ceo', 'live', 'ops', 'accounting'] },
-      { id: 'business', name: 'Kinh doanh', desc: 'Nhãn hàng & CSKH', icon: 'briefcase', color: 'text-sky-600 bg-sky-50', roles: ['ceo', 'ops'] },
+      { id: 'home', name: 'Home', desc: 'Văn hóa & Nội quy', icon: 'home', color: 'text-sky-600 bg-sky-50', roles: ['ceo', 'live', 'ops', 'accounting'] },
+      { id: 'business', name: 'Kinh doanh', desc: 'Nhãn hàng & CSKH', icon: 'briefcase', color: 'text-blue-600 bg-blue-50', roles: ['ceo', 'ops'] },
       { id: 'sales', name: 'Bán hàng', desc: 'Livestream 3 bước', icon: 'radio', color: 'text-rose-600 bg-rose-50', roles: ['ceo', 'live'] },
       { id: 'attendance', name: 'Chấm công', desc: 'Check-in & Nghỉ phép', icon: 'clock', color: 'text-emerald-600 bg-emerald-50', roles: ['ceo', 'live', 'ops', 'accounting'] },
-      { id: 'analytics', name: 'Thống kê', desc: 'CEO & Trợ lý AI', icon: 'bar-chart-3', color: 'text-violet-600 bg-violet-50', roles: ['ceo'] },
+      { id: 'analytics', name: 'Thống kê', desc: 'CEO & Trợ lý AI', icon: 'bar-chart-3', color: 'text-cyan-600 bg-cyan-50', roles: ['ceo'] },
       { id: 'accounting', name: 'Kế toán', desc: 'Phase 2 — đang khóa', icon: 'wallet', color: 'text-slate-500 bg-slate-100', roles: [], phase2: true }
     ];
 
@@ -801,51 +834,51 @@
 
     const FLOORS = {
       1: [
-        { n: '01', t: 'Giày dép đúng nơi quy định', d: 'Không để giày dép tại lối đi, cửa kho hoặc khu thử nghiệm.', b: '1 điểm - 100K', c: 'amber' },
-        { n: '02', t: 'Vệ sinh mỗi ngày 01 lần', d: 'Người trực tầng kiểm tra sàn, bụi, rác và bàn thử nghiệm trước khi kết thúc ngày.', b: '1 điểm - 100K', c: 'amber' },
-        { n: '03', t: 'Cửa luôn ở trạng thái an toàn', d: 'Ra/vào phải đóng cửa; khi rời tầng cuối cùng kiểm tra khóa theo checklist. Không khóa chặn lối thoát nạn.', b: '1 điểm - 100K', c: 'amber' },
-        { n: '04', t: 'Hàng ship nhận xong vào khu chờ', d: 'Không để thùng hàng chắn cửa/lối đi. Ghi người nhận và xử lý trong ngày.', b: '1 điểm - 100K', c: 'amber' },
-        { n: '05', t: 'Kho có nhãn - vị trí - phụ trách', d: 'Hàng mẫu, hàng bán, hàng lỗi, hàng trả phải tách khu. Không đặt đồ trực tiếp xuống lối đi.', b: '1 điểm - 100K', c: 'amber' },
-        { n: '06', t: 'Mượn mẫu phải ghi nhận', d: 'Lấy gì - ai lấy - ngày lấy - ngày hoàn trả. Không tự ý mang tài sản khỏi nhà.', b: '2 điểm - 200K', c: 'orange' },
-        { n: '07', t: 'An toàn điện & thử nghiệm', d: 'Không cắm nối tùy tiện, không để thiết bị chạy không người giám sát; tắt nguồn sau test.', b: '2 điểm - 200K', c: 'orange' }
+        { n: '01', i: 'footprints', t: 'Giày dép đúng nơi quy định', d: 'Không để giày dép tại lối đi, cửa kho hoặc khu thử nghiệm.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '02', i: 'sparkles', t: 'Vệ sinh mỗi ngày 01 lần', d: 'Người trực tầng kiểm tra sàn, bụi, rác và bàn thử nghiệm trước khi kết thúc ngày.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '03', i: 'door-closed', t: 'Cửa luôn ở trạng thái an toàn', d: 'Ra/vào phải đóng cửa; khi rời tầng cuối cùng kiểm tra khóa theo checklist. Không khóa chặn lối thoát nạn.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '04', i: 'truck', t: 'Hàng ship nhận xong vào khu chờ', d: 'Không để thùng hàng chắn cửa/lối đi. Ghi người nhận và xử lý trong ngày.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '05', i: 'tags', t: 'Kho có nhãn - vị trí - phụ trách', d: 'Hàng mẫu, hàng bán, hàng lỗi, hàng trả phải tách khu. Không đặt đồ trực tiếp xuống lối đi.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '06', i: 'clipboard-list', t: 'Mượn mẫu phải ghi nhận', d: 'Lấy gì - ai lấy - ngày lấy - ngày hoàn trả. Không tự ý mang tài sản khỏi nhà.', b: '2 điểm - 200K', c: 'orange' },
+        { n: '07', i: 'zap', t: 'An toàn điện & thử nghiệm', d: 'Không cắm nối tùy tiện, không để thiết bị chạy không người giám sát; tắt nguồn sau test.', b: '2 điểm - 200K', c: 'orange' }
       ],
       2: [
-        { n: '01', t: 'Trạng thái tươi - tích cực - giải pháp', d: 'Được nói vấn đề; không lan truyền than phiền, cáu gắt hoặc năng lượng tiêu cực.', b: 'DNA', c: 'green' },
-        { n: '02', t: 'Bàn cá nhân gọn trước khi rời đi', d: 'Laptop, giấy tờ, cốc nước, dây sạc và đồ cá nhân về đúng vị trí.', b: '1 điểm - 100K', c: 'amber' },
-        { n: '03', t: 'Không gian chung dùng xong trả cũ', d: 'Ghế, bàn, đạo cụ, thiết bị, đồ phòng khách - ai dùng người đó hoàn trả.', b: '1 điểm - 100K', c: 'amber' },
-        { n: '04', t: 'Người cuối cùng check 5 điểm', d: 'Điện - điều hòa - cửa - rác - phòng khách. Check xong mới rời nhà.', b: '1 điểm - 100K', c: 'amber' },
-        { n: '05', t: 'Đúng giờ là tôn trọng', d: 'Có mặt sẵn sàng làm việc trước giờ bắt đầu; có việc bất khả kháng phải báo sớm.', b: '1 điểm - 100K', c: 'amber' },
-        { n: '06', t: 'Giữ tập trung trong giờ làm', d: 'Không game, không video giải trí, không làm việc cá nhân kéo dài gây ảnh hưởng công việc chung.', b: '1 điểm - 100K', c: 'amber' },
-        { n: '07', t: 'Nói thẳng - đúng người - kèm giải pháp', d: 'Không nói xấu, không đổ lỗi, không tạo phe nhóm.', b: '2 điểm - 200K', c: 'orange' },
-        { n: '08', t: 'Tài sản công ty có người chịu trách nhiệm', d: 'Mượn/di chuyển thiết bị phải cập nhật; làm hỏng/mất phải báo ngay.', b: '2 điểm - 200K', c: 'orange' }
+        { n: '01', i: 'smile', t: 'Trạng thái tươi - tích cực - giải pháp', d: 'Được nói vấn đề; không lan truyền than phiền, cáu gắt hoặc năng lượng tiêu cực.', b: 'DNA', c: 'green' },
+        { n: '02', i: 'laptop', t: 'Bàn cá nhân gọn trước khi rời đi', d: 'Laptop, giấy tờ, cốc nước, dây sạc và đồ cá nhân về đúng vị trí.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '03', i: 'armchair', t: 'Không gian chung dùng xong trả cũ', d: 'Ghế, bàn, đạo cụ, thiết bị, đồ phòng khách - ai dùng người đó hoàn trả.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '04', i: 'check-square', t: 'Người cuối cùng check 5 điểm', d: 'Điện - điều hòa - cửa - rác - phòng khách. Check xong mới rời nhà.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '05', i: 'clock', t: 'Đúng giờ là tôn trọng', d: 'Có mặt sẵn sàng làm việc trước giờ bắt đầu; có việc bất khả kháng phải báo sớm.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '06', i: 'focus', t: 'Giữ tập trung trong giờ làm', d: 'Không game, không video giải trí, không làm việc cá nhân kéo dài gây ảnh hưởng công việc chung.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '07', i: 'message-circle', t: 'Nói thẳng - đúng người - kèm giải pháp', d: 'Không nói xấu, không đổ lỗi, không tạo phe nhóm.', b: '2 điểm - 200K', c: 'orange' },
+        { n: '08', i: 'shield-check', t: 'Tài sản công ty có người chịu trách nhiệm', d: 'Mượn/di chuyển thiết bị phải cập nhật; làm hỏng/mất phải báo ngay.', b: '2 điểm - 200K', c: 'orange' }
       ],
       3: [
-        { n: '01', t: 'Phòng Live sạch trước & sau ca', d: 'Sàn, bàn, backdrop, dây điện, sản phẩm và rác phải được reset sau mỗi ca.', b: '1 điểm - 100K', c: 'amber' },
-        { n: '02', t: 'Host có mặt trước ca 15 phút', d: 'Test mic, camera, ánh sáng, mạng, kịch bản và ngoại hình trước giờ live.', b: '1 điểm - 100K', c: 'amber' },
-        { n: '03', t: 'Không tự ý nói khác thông tin đã duyệt', d: 'Giá, công dụng, bảo hành, ưu đãi và claim sản phẩm phải đúng tài liệu. Không chắc thì hỏi.', b: '2 điểm - 200K', c: 'orange' },
-        { n: '04', t: 'Vi phạm chính sách kênh phải báo ngay', d: 'Không che lỗi. Dừng nội dung rủi ro, chụp màn hình và báo Account/QL để xử lý.', b: '3 điểm - 300K', c: 'red' },
-        { n: '05', t: 'Account chuẩn bị đủ trước ca', d: 'Sản phẩm - link - giá - voucher - tồn kho - kịch bản - claim - pin/nguồn phải sẵn sàng.', b: '2 điểm - 200K', c: 'orange' },
-        { n: '06', t: 'Sản phẩm live có vị trí cố định', d: 'Không quăng hộp, trộn hàng, bỏ sai SKU; mẫu lỗi/tạm ngưng phải tách riêng.', b: '1 điểm - 100K', c: 'amber' },
-        { n: '07', t: 'Không ăn uống bừa bộn trong set live', d: 'Nước cá nhân có vị trí riêng; đồ ăn dùng ở khu quy định.', b: '1 điểm - 100K', c: 'amber' },
-        { n: '08', t: 'Kết ca = Bàn giao', d: 'Host/Account xác nhận tình trạng thiết bị, sản phẩm và sự cố trước khi rời phòng.', b: '1 điểm - 100K', c: 'amber' }
+        { n: '01', i: 'sparkles', t: 'Phòng Live sạch trước & sau ca', d: 'Sàn, bàn, backdrop, dây điện, sản phẩm và rác phải được reset sau mỗi ca.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '02', i: 'alarm-clock', t: 'Host có mặt trước ca 15 phút', d: 'Test mic, camera, ánh sáng, mạng, kịch bản và ngoại hình trước giờ live.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '03', i: 'file-check', t: 'Không tự ý nói khác thông tin đã duyệt', d: 'Giá, công dụng, bảo hành, ưu đãi và claim sản phẩm phải đúng tài liệu. Không chắc thì hỏi.', b: '2 điểm - 200K', c: 'orange' },
+        { n: '04', i: 'alert-triangle', t: 'Vi phạm chính sách kênh phải báo ngay', d: 'Không che lỗi. Dừng nội dung rủi ro, chụp màn hình và báo Account/QL để xử lý.', b: '3 điểm - 300K', c: 'red' },
+        { n: '05', i: 'list-checks', t: 'Account chuẩn bị đủ trước ca', d: 'Sản phẩm - link - giá - voucher - tồn kho - kịch bản - claim - pin/nguồn phải sẵn sàng.', b: '2 điểm - 200K', c: 'orange' },
+        { n: '06', i: 'box', t: 'Sản phẩm live có vị trí cố định', d: 'Không quăng hộp, trộn hàng, bỏ sai SKU; mẫu lỗi/tạm ngưng phải tách riêng.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '07', i: 'cup-soda', t: 'Không ăn uống bừa bộn trong set live', d: 'Nước cá nhân có vị trí riêng; đồ ăn dùng ở khu quy định.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '08', i: 'handshake', t: 'Kết ca = Bàn giao', d: 'Host/Account xác nhận tình trạng thiết bị, sản phẩm và sự cố trước khi rời phòng.', b: '1 điểm - 100K', c: 'amber' }
       ],
       4: [
-        { n: '01', t: 'Phòng ngủ - không phận sự miễn vào', d: 'Không tự ý vào, quay phim, chụp ảnh hoặc sử dụng đồ cá nhân trong phòng ngủ.', b: '3 điểm - 300K', c: 'red' },
-        { n: '02', t: 'Phòng thư giãn đăng ký khi ưu tiên', d: 'Khi nhiều người cùng dùng, đăng ký khung giờ trên lịch/nhóm chung.', b: 'Nhắc', c: 'green' },
-        { n: '03', t: 'Dùng xong trả đúng vị trí', d: 'Ghế, máy game, remote, sách, chăn gối, thiết bị thư giãn phải reset như ban đầu.', b: '1 điểm - 100K', c: 'amber' },
-        { n: '04', t: 'Giữ yên tĩnh', d: 'Không mở âm thanh lớn hoặc tụ tập gây ảnh hưởng người đang làm việc/nghỉ ngơi.', b: '1 điểm - 100K', c: 'amber' },
-        { n: '05', t: 'Không tự ý mang tài sản khỏi tầng', d: 'Muốn di chuyển phải báo người quản lý tài sản.', b: '2 điểm - 200K', c: 'orange' },
-        { n: '06', t: 'Đồ ăn đồ uống phải dọn ngay', d: 'Không để cốc, hộp, thức ăn qua đêm trong khu thư giãn.', b: '1 điểm - 100K', c: 'amber' }
+        { n: '01', i: 'ban', t: 'Phòng ngủ - không phận sự miễn vào', d: 'Không tự ý vào, quay phim, chụp ảnh hoặc sử dụng đồ cá nhân trong phòng ngủ.', b: '3 điểm - 300K', c: 'red' },
+        { n: '02', i: 'calendar-plus', t: 'Phòng thư giãn đăng ký khi ưu tiên', d: 'Khi nhiều người cùng dùng, đăng ký khung giờ trên lịch/nhóm chung.', b: 'Nhắc', c: 'green' },
+        { n: '03', i: 'rotate-ccw', t: 'Dùng xong trả đúng vị trí', d: 'Ghế, máy game, remote, sách, chăn gối, thiết bị thư giãn phải reset như ban đầu.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '04', i: 'volume-x', t: 'Giữ yên tĩnh', d: 'Không mở âm thanh lớn hoặc tụ tập gây ảnh hưởng người đang làm việc/nghỉ ngơi.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '05', i: 'package-x', t: 'Không tự ý mang tài sản khỏi tầng', d: 'Muốn di chuyển phải báo người quản lý tài sản.', b: '2 điểm - 200K', c: 'orange' },
+        { n: '06', i: 'trash-2', t: 'Đồ ăn đồ uống phải dọn ngay', d: 'Không để cốc, hộp, thức ăn qua đêm trong khu thư giãn.', b: '1 điểm - 100K', c: 'amber' }
       ],
       5: [
-        { n: '01', t: 'Bếp: Ai dùng người đó dọn', d: 'Rửa cốc/bát, lau bàn, bếp và bồn rửa ngay sau khi dùng. Không để qua ca.', b: '1 điểm - 100K', c: 'amber' },
-        { n: '02', t: 'Thực phẩm có tên & ngày', d: 'Đồ cá nhân ghi tên; đồ mở hộp ghi ngày. Đồ hỏng/quá hạn được loại bỏ khi tổng vệ sinh.', b: '1 điểm - 100K', c: 'amber' },
-        { n: '03', t: 'Rác & mùi không để qua đêm', d: 'Rác thực phẩm buộc kín và đưa ra điểm tập kết cuối ngày.', b: '1 điểm - 100K', c: 'amber' },
-        { n: '04', t: 'An toàn bếp là ưu tiên số 1', d: 'Người cuối cùng kiểm tra bếp, ổ cắm, thiết bị nhiệt, nước và cửa trước khi rời tầng.', b: '2 điểm - 200K', c: 'orange' },
-        { n: '05', t: 'Phòng tập: Dùng xong reset', d: 'Tạ, thảm, phụ kiện về đúng vị trí; lau mồ hôi trên máy/ghế sau khi tập.', b: '1 điểm - 100K', c: 'amber' },
-        { n: '06', t: 'Không tập khi thiết bị có dấu hiệu hỏng', d: 'Dừng sử dụng, gắn cảnh báo và báo ngay người phụ trách.', b: '2 điểm - 200K', c: 'orange' },
-        { n: '07', t: 'Tôn trọng khung giờ chung', d: 'Không chiếm thiết bị quá lâu; âm thanh ở mức không ảnh hưởng tầng khác.', b: 'Nhắc', c: 'green' },
-        { n: '08', t: 'Đồ dùng chung không mang đi không báo', d: 'Dụng cụ bếp, thể thao, thiết bị công nghệ phải ở đúng tầng/vị trí.', b: '2 điểm - 200K', c: 'orange' }
+        { n: '01', i: 'utensils', t: 'Bếp: Ai dùng người đó dọn', d: 'Rửa cốc/bát, lau bàn, bếp và bồn rửa ngay sau khi dùng. Không để qua ca.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '02', i: 'tag', t: 'Thực phẩm có tên & ngày', d: 'Đồ cá nhân ghi tên; đồ mở hộp ghi ngày. Đồ hỏng/quá hạn được loại bỏ khi tổng vệ sinh.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '03', i: 'trash-2', t: 'Rác & mùi không để qua đêm', d: 'Rác thực phẩm buộc kín và đưa ra điểm tập kết cuối ngày.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '04', i: 'flame', t: 'An toàn bếp là ưu tiên số 1', d: 'Người cuối cùng kiểm tra bếp, ổ cắm, thiết bị nhiệt, nước và cửa trước khi rời tầng.', b: '2 điểm - 200K', c: 'orange' },
+        { n: '05', i: 'dumbbell', t: 'Phòng tập: Dùng xong reset', d: 'Tạ, thảm, phụ kiện về đúng vị trí; lau mồ hôi trên máy/ghế sau khi tập.', b: '1 điểm - 100K', c: 'amber' },
+        { n: '06', i: 'wrench', t: 'Không tập khi thiết bị có dấu hiệu hỏng', d: 'Dừng sử dụng, gắn cảnh báo và báo ngay người phụ trách.', b: '2 điểm - 200K', c: 'orange' },
+        { n: '07', i: 'timer', t: 'Tôn trọng khung giờ chung', d: 'Không chiếm thiết bị quá lâu; âm thanh ở mức không ảnh hưởng tầng khác.', b: 'Nhắc', c: 'green' },
+        { n: '08', i: 'lock', t: 'Đồ dùng chung không mang đi không báo', d: 'Dụng cụ bếp, thể thao, thiết bị công nghệ phải ở đúng tầng/vị trí.', b: '2 điểm - 200K', c: 'orange' }
       ]
     };
 
@@ -960,27 +993,27 @@
         const active = currentApp === a.id;
         if (!allowed) {
           return `
-            <button onclick="openApp('${a.id}')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-slate-400 hover:bg-slate-50 transition-all">
+            <button onclick="openApp('${a.id}')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left opacity-60 hover:opacity-80 hover:bg-slate-50 transition-all">
               <div class="w-9 h-9 rounded-xl bg-slate-100 text-slate-400 flex items-center justify-center shrink-0">
                 <i data-lucide="${a.icon}" class="w-4 h-4"></i>
               </div>
               <div class="min-w-0 flex-1">
-                <div class="text-xs font-bold truncate">${a.name}</div>
-                <div class="text-[10px] text-slate-400 truncate">${a.desc}</div>
+                <div class="text-xs font-bold text-slate-500 truncate">${a.name}</div>
+                <div class="text-[10px] text-slate-400 truncate">${a.phase2 ? 'Phase 2 — đang khóa' : 'Không có quyền'}</div>
               </div>
-              <i data-lucide="lock" class="w-3.5 h-3.5 text-slate-300 shrink-0"></i>
+              <i data-lucide="lock" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
             </button>`;
         }
         return `
-          <button onclick="openApp('${a.id}')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-all ${active ? 'bg-slate-900 text-white shadow-sm' : 'text-ink hover:bg-slate-100/80'}">
-            <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${active ? 'bg-white/15 text-indigo-300' : a.color}">
+          <button onclick="openApp('${a.id}')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-all ${active ? 'bg-sky-600 text-white shadow-sm' : 'text-ink hover:bg-sky-50/70'}">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${active ? 'bg-white/20 text-white' : a.color}">
               <i data-lucide="${a.icon}" class="w-4 h-4"></i>
             </div>
             <div class="min-w-0 flex-1">
               <div class="text-xs font-bold truncate">${a.name}</div>
-              <div class="text-[10px] truncate ${active ? 'text-slate-300' : 'text-muted'}">${a.desc}</div>
+              <div class="text-[10px] truncate ${active ? 'text-sky-100' : 'text-muted'}">${a.desc}</div>
             </div>
-            ${active ? '<span class="w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0"></span>' : ''}
+            ${active ? '<span class="w-1.5 h-1.5 rounded-full bg-white shrink-0"></span>' : ''}
           </button>`;
       }).join('');
       lucide.createIcons();
@@ -1112,10 +1145,10 @@
       openModal('Thông tin cá nhân', `
         <div class="space-y-4">
           <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
-            <div class="w-12 h-12 rounded-2xl bg-slate-900 text-white font-extrabold text-sm flex items-center justify-center shrink-0">${u.initials}</div>
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0">${u.initials}</div>
             <div>
               <div class="text-sm font-extrabold text-ink">${u.fullName}</div>
-              <div class="text-xs font-semibold text-indigo-600">${u.title} · ${u.empId}</div>
+              <div class="text-xs font-semibold text-sky-600">${u.title} · ${u.empId}</div>
             </div>
           </div>
           <div class="grid grid-cols-2 gap-2.5 text-xs">
@@ -1126,15 +1159,15 @@
             <form onsubmit="saveProfile(event)" class="space-y-2.5">
               <div>
                 <label class="text-[11px] font-semibold text-muted">Email</label>
-                <input id="edit-email" type="email" value="${u.email}" required class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-ink focus:outline-none focus:border-indigo-500" />
+                <input id="edit-email" type="email" value="${u.email}" required class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-ink focus:outline-none focus:border-sky-500" />
               </div>
               <div>
                 <label class="text-[11px] font-semibold text-muted">Số điện thoại</label>
-                <input id="edit-phone" type="text" value="${u.phone}" required class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-ink focus:outline-none focus:border-indigo-500" />
+                <input id="edit-phone" type="text" value="${u.phone}" required class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-ink focus:outline-none focus:border-sky-500" />
               </div>
               <div class="flex gap-2 pt-1">
                 <button type="button" onclick="openProfileModal(false)" class="flex-1 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">Hủy</button>
-                <button type="submit" class="flex-1 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Lưu</button>
+                <button type="submit" class="flex-1 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">Lưu</button>
               </div>
             </form>
           ` : `
@@ -1142,7 +1175,7 @@
               <div class="flex justify-between py-1.5 border-b border-slate-100"><span class="text-muted">Email</span><span class="font-semibold text-ink">${u.email}</span></div>
               <div class="flex justify-between py-1.5"><span class="text-muted">Số điện thoại</span><span class="font-semibold text-ink">${u.phone}</span></div>
             </div>
-            <button onclick="openProfileModal(true)" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all">Chỉnh sửa</button>
+            <button onclick="openProfileModal(true)" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition-all">Chỉnh sửa</button>
           `}
         </div>
       `);
@@ -1179,7 +1212,7 @@
           </div>
           ${field('pwd-cfm', 'Xác nhận mật khẩu mới')}
           <div id="pwd-err" class="hidden text-[11px] font-semibold text-rose-600"></div>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-all">Cập nhật mật khẩu</button>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition-all">Cập nhật mật khẩu</button>
         </form>
       `);
     }
@@ -1228,7 +1261,7 @@
               <div class="text-xs font-bold text-ink">${title}</div>
               <div class="text-[11px] text-muted">${sub}</div>
             </div>
-            <button onclick="toggleSetting('${key}')" class="w-10 h-6 rounded-full p-0.5 transition-colors shrink-0 ${on ? 'bg-indigo-600' : 'bg-slate-200'}">
+            <button onclick="toggleSetting('${key}')" class="w-10 h-6 rounded-full p-0.5 transition-colors shrink-0 ${on ? 'bg-sky-600' : 'bg-slate-200'}">
               <div class="w-5 h-5 rounded-full bg-white shadow-xs transition-transform ${on ? 'translate-x-4' : 'translate-x-0'}"></div>
             </button>
           </div>`;
@@ -1276,8 +1309,8 @@
       document.querySelectorAll('.home-tab').forEach(btn => {
         const active = btn.dataset.tab === t;
         btn.className = active
-          ? 'home-tab shrink-0 px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white transition-all flex items-center gap-1.5'
-          : 'home-tab shrink-0 px-4 py-2 rounded-xl text-xs font-semibold text-muted hover:text-ink hover:bg-slate-50 transition-all flex items-center gap-1.5';
+          ? 'home-tab shrink-0 px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white shadow-xs transition-all flex items-center gap-1.5'
+          : 'home-tab shrink-0 px-4 py-2 rounded-xl text-xs font-semibold text-muted hover:text-sky-700 hover:bg-sky-50/70 transition-all flex items-center gap-1.5';
       });
       lucide.createIcons();
     }
@@ -1294,10 +1327,10 @@
     // 12 DNA
     function renderDNA() {
       document.getElementById('dna-grid').innerHTML = DNA.map((d, i) => `
-        <button onclick="openDNAModal(${i})" class="bg-white rounded-2xl border border-slate-200/80 hover:border-indigo-300 shadow-bento p-4 text-left transition-all group flex flex-col justify-between gap-3">
+        <button onclick="openDNAModal(${i})" class="bg-white rounded-2xl border border-slate-200/80 hover:border-sky-300 shadow-bento p-4 text-left transition-all group flex flex-col justify-between gap-3">
           <div class="flex items-center justify-between w-full">
-            <span class="text-[11px] font-extrabold text-slate-400 group-hover:text-indigo-600">${d.num}</span>
-            <i data-lucide="${d.icon}" class="w-4 h-4 text-slate-400 group-hover:text-indigo-600 transition-colors"></i>
+            <span class="text-[11px] font-extrabold text-slate-400 group-hover:text-sky-600">${d.num}</span>
+            <i data-lucide="${d.icon}" class="w-4 h-4 text-slate-400 group-hover:text-sky-600 transition-colors"></i>
           </div>
           <div class="text-xs sm:text-sm font-bold text-ink leading-snug">${d.title}</div>
         </button>
@@ -1313,14 +1346,15 @@
     function openManifestoModal() {
       openModal('Tuyên ngôn người FLYG', `
         <div class="space-y-3 text-xs sm:text-sm text-slate-700">
-          <p class="font-extrabold text-ink text-base">Làm đúng trước khi làm lớn.</p>
+          <p class="font-bold text-ink">Làm đúng trước khi làm lớn.</p>
           <p>Chúng tôi không tìm người hoàn hảo. Chúng tôi tìm những người muốn trở nên tốt hơn mỗi ngày.</p>
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1 font-semibold text-ink">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1 font-semibold text-ink">
+            <div>Ở FlyG, chúng tôi tin rằng:</div>
             <div>• ĐẠO ĐỨC giúp ta đi xa.</div>
             <div>• TRÍ TUỆ giúp ta đi đúng.</div>
             <div>• NGHỊ LỰC giúp ta đi đến cùng.</div>
           </div>
-          <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100 space-y-1 font-semibold text-indigo-950">
+          <div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-100 space-y-1 font-semibold text-sky-950">
             <div>Chúng tôi chọn:</div>
             <div>• DANH DỰ hơn DOANH SỐ.</div>
             <div>• GIẢI PHÁP hơn ĐỔ LỖI.</div>
@@ -1336,7 +1370,7 @@
       const btn = document.getElementById('dna-commit-btn');
       btn.className = dnaCommitted
         ? 'px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold transition-all flex items-center gap-2 shadow-sm'
-        : 'px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-all flex items-center gap-2 shadow-sm';
+        : 'px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition-all flex items-center gap-2 shadow-sm';
       btn.innerHTML = dnaCommitted
         ? '<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>Đã cam kết 12 DNA FLYG</span>'
         : '<i data-lucide="check" class="w-4 h-4"></i><span>Tôi đã đọc &amp; Cam kết 12 DNA</span>';
@@ -1352,14 +1386,21 @@
       red: 'bg-rose-50 text-rose-700 border-rose-200'
     };
 
+    const RULE_ICON_CLS = {
+      green: 'bg-emerald-50 text-emerald-600',
+      amber: 'bg-sky-50 text-sky-600',
+      orange: 'bg-orange-50 text-orange-600',
+      red: 'bg-rose-50 text-rose-600'
+    };
+
     function selectFloor(f) {
       floor = f;
       openRuleIdx = null;
       document.querySelectorAll('.floor-pill').forEach(btn => {
         const active = Number(btn.dataset.floor) === f;
         btn.className = active
-          ? 'floor-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border bg-slate-900 text-white border-slate-900 transition-all flex items-center gap-1.5'
-          : 'floor-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border bg-white text-muted border-slate-200/80 hover:text-ink transition-all flex items-center gap-1.5';
+          ? 'floor-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border bg-sky-600 text-white border-sky-600 shadow-xs transition-all flex items-center gap-1.5'
+          : 'floor-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border bg-white text-muted border-slate-200/80 hover:text-sky-700 hover:border-sky-200 transition-all flex items-center gap-1.5';
       });
       renderFloor();
     }
@@ -1375,7 +1416,7 @@
         chkWrap.innerHTML = `
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-ink">${title}</span>
-            <span class="text-[11px] font-bold ${done === keys.length ? 'text-emerald-600' : 'text-indigo-600'}">${done}/${keys.length}</span>
+            <span class="text-[11px] font-bold ${done === keys.length ? 'text-emerald-600' : 'text-sky-600'}">${done}/${keys.length}</span>
           </div>
           <div class="flex flex-wrap gap-1.5">
             ${keys.map(k => `
@@ -1392,17 +1433,22 @@
         const isOpen = openRuleIdx === i;
         return `
           <div>
-            <button onclick="toggleRule(${i})" class="w-full px-4 py-3.5 flex items-center justify-between gap-3 hover:bg-slate-50/80 transition-colors text-left">
+            <button onclick="toggleRule(${i})" class="w-full px-4 py-3 flex items-center justify-between gap-3 hover:bg-sky-50/40 transition-colors text-left">
               <div class="flex items-center gap-3 min-w-0">
-                <span class="text-[11px] font-bold text-slate-400 w-5 shrink-0">${r.n}</span>
-                <span class="text-xs sm:text-sm font-semibold text-ink truncate">${r.t}</span>
+                <div class="w-8 h-8 rounded-xl ${RULE_ICON_CLS[r.c]} flex items-center justify-center shrink-0">
+                  <i data-lucide="${r.i}" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0 flex items-center gap-2">
+                  <span class="text-[11px] font-bold text-slate-400 shrink-0">${r.n}</span>
+                  <span class="text-xs sm:text-sm font-semibold text-ink truncate">${r.t}</span>
+                </div>
               </div>
               <div class="flex items-center gap-2 shrink-0">
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${BADGE_CLS[r.c]}">${r.b}</span>
                 <i data-lucide="${isOpen ? 'chevron-up' : 'chevron-down'}" class="w-3.5 h-3.5 text-slate-400"></i>
               </div>
             </button>
-            ${isOpen ? `<div class="px-4 pb-3.5 pl-12 text-xs text-muted leading-relaxed animate-in">${r.d}</div>` : ''}
+            ${isOpen ? `<div class="px-4 pb-3.5 pl-[60px] text-xs text-muted leading-relaxed animate-in">${r.d}</div>` : ''}
           </div>`;
       }).join('');
       lucide.createIcons();
@@ -1470,7 +1516,7 @@
         data: {
           labels: ['22/12', '23/12', '24/12', '25/12', '26/12', '27/12', '28/12'],
           datasets: [
-            { label: 'Live (Tr)', data: [42, 55, 68, 84, 51, 76, 62], borderColor: '#4F46E5', backgroundColor: 'rgba(79,70,229,0.08)', borderWidth: 2.5, tension: 0.35, fill: true, pointRadius: 3 },
+            { label: 'Live (Tr)', data: [42, 55, 68, 84, 51, 76, 62], borderColor: '#0EA5E9', backgroundColor: 'rgba(14,165,233,0.10)', borderWidth: 2.5, tension: 0.35, fill: true, pointRadius: 3 },
             { label: 'Video (Tr)', data: [18, 22, 26, 31, 29, 34, 28], borderColor: '#10B981', borderWidth: 2, tension: 0.35, pointRadius: 3 }
           ]
         },
@@ -1487,7 +1533,7 @@
         type: 'doughnut',
         data: {
           labels: ['Robot hút bụi', 'Lọc không khí', 'Nồi chiên', 'Đèn & Khóa'],
-          datasets: [{ data: [42, 26, 19, 13], backgroundColor: ['#0F172A', '#4F46E5', '#10B981', '#F59E0B'], borderWidth: 0 }]
+          datasets: [{ data: [42, 26, 19, 13], backgroundColor: ['#0284C7', '#38BDF8', '#10B981', '#F59E0B'], borderWidth: 0 }]
         },
         options: {
           responsive: true, maintainAspectRatio: false, cutout: '68%',
@@ -1510,7 +1556,7 @@
           <td class="py-3 px-4 text-muted">${m.deptLabel}</td>
           <td class="py-3 px-4 w-36">
             <div class="flex items-center gap-2">
-              <div class="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full ${m.kpi >= 90 ? 'bg-emerald-500' : 'bg-indigo-600'} rounded-full" style="width:${Math.min(m.kpi, 100)}%"></div></div>
+              <div class="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full ${m.kpi >= 90 ? 'bg-emerald-500' : 'bg-sky-500'} rounded-full" style="width:${Math.min(m.kpi, 100)}%"></div></div>
               <span class="font-bold text-ink w-8 text-right">${m.kpi}%</span>
             </div>
           </td>
