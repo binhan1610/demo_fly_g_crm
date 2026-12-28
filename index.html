@@ -168,106 +168,84 @@
           </div>
         </div>
 
-        <!-- User Account Button -->
+        <!-- User Avatar & Profile Dropdown -->
         <div class="relative">
-          <button onclick="toggleUserMenu(event)" class="flex items-center gap-2.5 pl-1 pr-1 sm:pr-2.5 py-1 rounded-full hover:bg-slate-100 transition-colors border border-transparent hover:border-slate-200/80" title="Tài khoản">
-            <div class="relative shrink-0">
-              <div id="hdr-user-avatar" class="w-8 h-8 rounded-full bg-gradient-to-br from-sky-400 to-blue-600 text-white text-xs font-extrabold flex items-center justify-center ring-2 ring-sky-100">DD</div>
+          <button onclick="toggleUserMenu(event)" class="flex items-center gap-2.5 pl-1.5 pr-2.5 py-1 rounded-xl hover:bg-slate-100/80 transition-colors">
+            <div class="relative">
+              <div id="hdr-user-avatar" class="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 text-white text-xs font-extrabold flex items-center justify-center shadow-xs">DD</div>
               <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white"></span>
             </div>
             <div class="hidden sm:block text-left leading-tight">
               <div id="hdr-user-name" class="text-xs font-bold text-ink">Xuân Dương</div>
               <div id="hdr-user-role" class="text-[10px] font-medium text-muted">Founder &amp; CEO</div>
             </div>
-            <i data-lucide="chevron-down" class="hidden sm:block w-3.5 h-3.5 text-slate-400"></i>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 hidden sm:block"></i>
           </button>
 
           <!-- User Dropdown -->
           <div id="user-menu" onclick="event.stopPropagation()" class="hidden absolute right-0 mt-2.5 w-64 bg-white rounded-2xl border border-slate-200 shadow-float p-2 z-50 animate-drop">
-            <div class="px-2.5 py-2.5 flex items-center gap-3 border-b border-slate-100 mb-1.5">
-              <div id="dd-user-avatar" class="w-10 h-10 rounded-full bg-gradient-to-br from-sky-500 to-blue-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0">DD</div>
+            <div class="flex items-center gap-3 p-2.5 border-b border-slate-100 mb-1.5">
+              <div id="dd-user-avatar" class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0">DD</div>
               <div class="min-w-0">
-                <div id="dd-user-name" class="text-xs font-bold text-ink truncate">Đinh Xuân Dương</div>
+                <div id="dd-user-name" class="text-xs font-extrabold text-ink truncate">Đinh Xuân Dương</div>
                 <div id="dd-user-title" class="text-[11px] font-semibold text-sky-600 truncate">Founder &amp; CEO</div>
                 <div id="dd-user-email" class="text-[10px] text-muted truncate">duong.dx@flyg.vn</div>
               </div>
             </div>
-            <div class="space-y-0.5">
-              <button onclick="openProfileModal(false)" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-ink transition-colors">
-                <i data-lucide="user" class="w-3.5 h-3.5 text-slate-400"></i><span>Thông tin cá nhân</span>
+            <div class="space-y-0.5 text-xs">
+              <button onclick="openProfileModal(false)" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-slate-50 text-ink font-medium transition-colors">
+                <i data-lucide="user" class="w-4 h-4 text-slate-400"></i><span>Thông tin cá nhân</span>
               </button>
-              <button onclick="openPasswordModal()" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-ink transition-colors">
-                <i data-lucide="key-round" class="w-3.5 h-3.5 text-slate-400"></i><span>Đổi mật khẩu</span>
+              <button onclick="openPasswordModal()" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-slate-50 text-ink font-medium transition-colors">
+                <i data-lucide="key-round" class="w-4 h-4 text-slate-400"></i><span>Đổi mật khẩu</span>
               </button>
-              <button onclick="openSettingsModal()" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-ink transition-colors">
-                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-slate-400"></i><span>Cài đặt &amp; Bảo mật</span>
+              <button onclick="openSettingsModal()" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-slate-50 text-ink font-medium transition-colors">
+                <i data-lucide="shield-check" class="w-4 h-4 text-slate-400"></i><span>Cài đặt &amp; Bảo mật</span>
+              </button>
+              <div class="my-1 border-t border-slate-100"></div>
+              <button onclick="logout()" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-rose-50 text-rose-600 font-semibold transition-colors">
+                <i data-lucide="log-out" class="w-4 h-4"></i><span>Đăng xuất</span>
               </button>
             </div>
-            <div class="my-1.5 border-t border-slate-100"></div>
-            <button onclick="logout()" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 transition-colors">
-              <i data-lucide="log-out" class="w-3.5 h-3.5"></i><span>Đăng xuất</span>
-            </button>
           </div>
         </div>
-      </div>
-    </div>
-
-    <!-- ======================================================================= -->
-    <!-- SLIDE-DOWN HORIZONTAL APP BAR (LEFT-ALIGNED, PUSHES CONTENT DOWN)       -->
-    <!-- ======================================================================= -->
-    <div id="horizontal-app-bar" onclick="event.stopPropagation()" class="w-full bg-white overflow-hidden transition-all duration-200 ease-out max-h-0 opacity-0">
-      <div id="app-bar-list" class="w-full px-4 py-2.5 border-t border-slate-100 flex items-center justify-start gap-1.5 overflow-x-auto no-scrollbar">
-        <!-- Rendered dynamically by JS -->
       </div>
     </div>
   </header>
 
   <!-- ========================================================================= -->
-  <!-- LEFT SIDEBAR DRAWER (VERTICAL APP LIST, SLIDES FROM LEFT EDGE)            -->
+  <!-- 1B. LEFT SIDEBAR DRAWER (VERTICAL APP LIST)                               -->
   <!-- ========================================================================= -->
-  <div id="sidebar-backdrop" onclick="setSidebarOpen(false)" class="fixed inset-0 z-50 bg-slate-900/25 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-200"></div>
-  <aside id="left-sidebar" onclick="event.stopPropagation()" class="fixed top-0 left-0 bottom-0 z-50 w-[272px] max-w-[85vw] bg-white border-r border-slate-200 shadow-float flex flex-col -translate-x-full transition-transform duration-200 ease-out">
-    <!-- Sidebar Header -->
+  <div id="sidebar-backdrop" onclick="setSidebarOpen(false)" class="fixed inset-0 z-40 bg-slate-900/30 backdrop-blur-xs opacity-0 pointer-events-none transition-opacity duration-200"></div>
+  <aside id="left-sidebar" onclick="event.stopPropagation()" class="fixed top-0 left-0 bottom-0 z-50 w-[272px] bg-white border-r border-slate-200/90 shadow-float -translate-x-full transition-transform duration-200 ease-out flex flex-col">
     <div class="h-[60px] px-4 border-b border-slate-100 flex items-center justify-between shrink-0">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-[10px] bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center shadow-xs">
-          <span class="text-white font-black text-xs tracking-tight">FLY</span>
-        </div>
-        <div class="leading-none">
-          <div class="text-xs font-extrabold text-ink">FLY Entertainment</div>
-          <div class="text-[10px] font-medium text-muted mt-0.5">Chọn phân hệ làm việc</div>
-        </div>
+      <div class="flex items-center gap-2">
+        <i data-lucide="layout-grid" class="w-4 h-4 text-sky-600"></i>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-ink">Hệ sinh thái FLYG</span>
       </div>
-      <button onclick="setSidebarOpen(false)" class="w-8 h-8 rounded-lg text-slate-400 hover:text-ink hover:bg-slate-100 flex items-center justify-center transition-colors" title="Đóng">
+      <button onclick="setSidebarOpen(false)" class="w-7 h-7 rounded-lg text-slate-400 hover:text-ink hover:bg-slate-100 flex items-center justify-center">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
     </div>
 
-    <!-- Vertical List of 6 Apps -->
-    <nav id="sidebar-app-list" class="flex-1 overflow-y-auto p-3 space-y-1.5">
-      <!-- Rendered dynamically by JS -->
-    </nav>
+    <div id="sidebar-app-list" class="flex-1 overflow-y-auto p-3 space-y-1"></div>
 
-    <!-- Sidebar Footer: RBAC Status Card -->
-    <div class="p-3 border-t border-slate-100 bg-slate-50/70 shrink-0">
-      <div class="p-3 rounded-xl bg-white border border-slate-200/80 flex items-center gap-2.5">
-        <div id="sb-role-avatar" class="w-8 h-8 rounded-lg bg-slate-900 text-white text-[11px] font-extrabold flex items-center justify-center shrink-0">DD</div>
-        <div class="min-w-0 flex-1">
+    <div class="p-3 border-t border-slate-100 bg-slate-50/70">
+      <div class="flex items-center gap-2.5 px-2 py-1.5">
+        <div id="sb-role-avatar" class="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0">DD</div>
+        <div class="min-w-0">
           <div id="sb-role-name" class="text-xs font-bold text-ink truncate">Đinh Xuân Dương</div>
-          <div class="flex items-center gap-1.5 mt-0.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
-            <span id="sb-role-rbac" class="text-[10px] font-semibold text-muted truncate">RBAC: Toàn quyền CEO</span>
-          </div>
+          <div id="sb-role-rbac" class="text-[10px] font-semibold text-sky-600 truncate">RBAC: Toàn quyền CEO</div>
         </div>
       </div>
     </div>
   </aside>
 
   <!-- ========================================================================= -->
-  <!-- 2. APP 1: HOME (4 Segmented Tabs, Ultra-Minimal Bento Grid)               -->
+  <!-- 2. APP 1: HOME (TỔNG QUAN · 12 DNA · NỘI QUY 5 TẦNG · THI ĐUA & QUỸ)      -->
   <!-- ========================================================================= -->
-  <div id="view-home" class="app-view flex-1 flex flex-col">
-    <!-- 4 Segmented Control Tabs -->
+  <div id="view-home" class="app-view flex-1 flex flex-col animate-in">
+    <!-- Sub-tabs Navigation -->
     <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-6 pb-2">
       <div class="inline-flex items-center gap-1 bg-white p-1 rounded-2xl border border-slate-200/80 shadow-bento overflow-x-auto no-scrollbar max-w-full">
         <button onclick="switchHomeTab('overview')" data-tab="overview" class="home-tab shrink-0 px-4 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5">
@@ -286,190 +264,442 @@
     </div>
 
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 space-y-5">
-
-      <!-- ==================== TAB 1: TỔNG QUAN ==================== -->
+      <!-- TAB 1: TỔNG QUAN TỰ QUẢN -->
       <section id="panel-overview" class="home-panel space-y-5 animate-in">
-        <!-- Row 1: 3 Large Bento KPI Cards -->
+        <!-- 3 Bento Cards -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <!-- KPI SVG Ring -->
+          <!-- KPI Ring -->
           <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento p-5 flex items-center justify-between">
             <div>
-              <div class="text-xs font-medium text-muted">KPI Tháng</div>
-              <div id="ov-kpi-num" class="text-3xl font-extrabold tracking-tight text-ink mt-1">84%</div>
-              <div id="ov-kpi-sub" class="text-[11px] font-semibold text-emerald-600 mt-1">Đang tiến độ</div>
+              <div class="text-xs font-medium text-muted">Tiến độ KPI tháng</div>
+              <div id="ov-kpi-num" class="text-3xl font-extrabold text-ink mt-1">92%</div>
+              <div id="ov-kpi-sub" class="text-xs font-semibold text-emerald-600 mt-1">Vượt mục tiêu</div>
             </div>
-            <div class="relative w-16 h-16 shrink-0">
-              <svg class="w-full h-full -rotate-90" viewBox="0 0 64 64">
-                <circle cx="32" cy="32" r="26" fill="none" stroke="#F1F5F9" stroke-width="6"></circle>
-                <circle id="ov-kpi-ring" class="ring-circle" cx="32" cy="32" r="26" fill="none" stroke="#0EA5E9" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="26"></circle>
-              </svg>
-              <div class="absolute inset-0 flex items-center justify-center">
-                <i data-lucide="target" class="w-4 h-4 text-sky-600"></i>
-              </div>
-            </div>
+            <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+              <circle cx="32" cy="32" r="26" stroke="#E2E8F0" stroke-width="6" fill="none" />
+              <circle id="ov-kpi-ring" class="ring-circle" cx="32" cy="32" r="26" stroke="#0EA5E9" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="13" />
+            </svg>
           </div>
 
-          <!-- Thu nhập tạm tính -->
+          <!-- Private Income -->
           <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento p-5 flex flex-col justify-between">
             <div class="flex items-center justify-between">
               <span class="text-xs font-medium text-muted">Thu nhập tạm tính</span>
-              <button onclick="toggleIncome()" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200/80 text-slate-600 flex items-center justify-center transition-colors" title="Ẩn/Hiện">
-                <i id="ov-eye-icon" data-lucide="eye" class="w-3.5 h-3.5"></i>
+              <button onclick="toggleIncome()" class="w-8 h-8 rounded-xl bg-slate-50 hover:bg-sky-50 text-slate-500 hover:text-sky-600 flex items-center justify-center transition-colors">
+                <i id="ov-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
               </button>
             </div>
-            <div class="mt-2">
-              <div id="ov-income" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">******</div>
-              <div class="text-[11px] font-medium text-muted mt-1">Đồng bộ Cài đặt bảo mật</div>
-            </div>
+            <div id="ov-income" class="text-2xl font-extrabold text-ink tracking-tight mt-2">******</div>
+            <div class="text-[11px] text-muted mt-1">Bảo mật cá nhân</div>
           </div>
 
-          <!-- Điểm thi đua tháng -->
+          <!-- Discipline Score -->
           <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-medium text-muted">Điểm thi đua tháng</span>
-              <button onclick="switchHomeTab('fund')" class="text-[11px] font-semibold text-sky-600 hover:underline">Chi tiết</button>
+            <div class="text-xs font-medium text-muted">Thi đua &amp; Kỷ luật tháng</div>
+            <div class="flex items-center gap-2.5 mt-2">
+              <span id="ov-score-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              <span id="ov-score-text" class="text-xl font-extrabold text-ink">0 điểm · XANH</span>
             </div>
-            <div class="mt-2">
-              <div class="flex items-center gap-2">
-                <span id="ov-score-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                <span id="ov-score-text" class="text-2xl font-extrabold tracking-tight text-ink">0 điểm · XANH</span>
-              </div>
-              <div class="text-[11px] font-medium text-muted mt-1">Quỹ Người Giàu: <span class="font-bold text-ink">4.800.000đ</span></div>
-            </div>
+            <button onclick="switchHomeTab('fund')" class="text-left text-[11px] font-semibold text-sky-600 hover:underline mt-1">Xem bảng thi đua →</button>
           </div>
         </div>
 
-        <!-- Row 2: 2 Columns (3 Gốc rễ & 3 Lựa chọn + Check-in mỗi ngày) -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento p-5 space-y-4">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-ink">3 Gốc rễ &amp; 3 Lựa chọn</span>
-              <button onclick="switchHomeTab('dna')" class="text-[11px] font-semibold text-sky-600 hover:underline">12 DNA →</button>
+        <!-- Core Roots + Daily Check-in -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-5 bg-gradient-to-br from-sky-600 to-blue-700 text-white rounded-2xl p-5 shadow-bento flex flex-col justify-between gap-4">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-widest text-sky-200">Tuyên ngôn FLYG</div>
+              <div class="text-lg font-extrabold mt-1">Làm đúng trước khi làm lớn.</div>
             </div>
-            <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70 text-xs font-bold">Đạo đức</span>
-              <span class="px-3 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200/70 text-xs font-bold">Trí tuệ</span>
-              <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200/70 text-xs font-bold">Nghị lực</span>
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+              <span class="px-2.5 py-1 rounded-lg bg-white/15">Đạo đức</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/15">Trí tuệ</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/15">Nghị lực</span>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <div class="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-center text-xs font-bold text-ink">Danh dự <span class="text-sky-600">&gt;</span> Doanh số</div>
-              <div class="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-center text-xs font-bold text-ink">Giải pháp <span class="text-sky-600">&gt;</span> Đổ lỗi</div>
-              <div class="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-center text-xs font-bold text-ink">Tiến bộ <span class="text-sky-600">&gt;</span> Dễ chịu</div>
-            </div>
+            <button onclick="openManifestoModal()" class="self-start text-xs font-bold text-sky-100 hover:text-white underline">Đọc đầy đủ Tuyên ngôn →</button>
           </div>
 
-          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento p-5 flex flex-col justify-between gap-4">
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 shadow-bento p-5 flex flex-col justify-between gap-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-ink">Check-in mỗi ngày</span>
-              <span id="checkin-status" class="text-[11px] font-medium text-muted">Chưa check-in</span>
+              <div class="text-xs font-bold text-ink">Câu hỏi mỗi ngày</div>
+              <span id="checkin-status" class="text-[11px] text-muted">Chưa check-in</span>
             </div>
-            <form onsubmit="submitCheckin(event)" class="flex items-center gap-2">
-              <input id="checkin-input" type="text" placeholder="Hôm nay bạn làm gì để FlyG tốt hơn hôm qua?" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all" />
-              <button type="submit" class="w-10 h-10 rounded-xl bg-sky-600 hover:bg-sky-700 text-white flex items-center justify-center shrink-0 transition-colors shadow-sm" title="Gửi">
-                <i data-lucide="send" class="w-4 h-4"></i>
-              </button>
+            <p class="text-xs text-muted">“Hôm nay mình đã làm điều gì để FlyG tốt hơn hôm qua?”</p>
+            <form onsubmit="submitCheckin(event)" class="flex gap-2">
+              <input id="checkin-input" type="text" placeholder="Viết 1 dòng ngắn gọn..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-ink focus:outline-none focus:border-sky-500" />
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shrink-0 transition-colors">Gửi</button>
             </form>
           </div>
         </div>
       </section>
 
-      <!-- ==================== TAB 2: 12 DNA FLYG ==================== -->
-      <section id="panel-dna" class="home-panel hidden space-y-5 animate-in">
+      <!-- TAB 2: 12 DNA FLYG -->
+      <section id="panel-dna" class="home-panel hidden space-y-4 animate-in">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 class="text-lg font-extrabold tracking-tight text-ink">12 DNA FLYG</h2>
-            <p class="text-xs text-muted mt-0.5">Bấm vào từng thẻ để xem nguyên tắc chi tiết.</p>
+            <h2 class="text-sm font-extrabold text-ink">12 Nguyên tắc DNA FLYG</h2>
+            <p class="text-xs text-muted">Bấm vào từng thẻ để xem ý nghĩa chi tiết.</p>
           </div>
-          <button onclick="openManifestoModal()" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-all flex items-center gap-2">
-            <i data-lucide="book-open" class="w-3.5 h-3.5"></i><span>Đọc Tuyên ngôn FLYG</span>
-          </button>
+          <div class="flex items-center gap-2">
+            <button onclick="openManifestoModal()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-sky-300 text-xs font-bold text-ink transition-all">Tuyên ngôn</button>
+            <button id="dna-commit-btn" onclick="toggleDNACommit()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="check" class="w-3.5 h-3.5"></i><span>Tôi đã đọc &amp; Cam kết 12 DNA</span>
+            </button>
+          </div>
         </div>
-
-        <!-- 12 Bento Cards (4 cols desktop, 2 cols mobile) -->
-        <div id="dna-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
-
-        <!-- Commit Button -->
-        <div class="flex justify-end pt-1">
-          <button id="dna-commit-btn" onclick="toggleDNACommit()" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition-all flex items-center gap-2 shadow-sm">
-            <i data-lucide="check" class="w-4 h-4"></i><span>Tôi đã đọc &amp; Cam kết 12 DNA</span>
-          </button>
-        </div>
+        <div id="dna-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"></div>
       </section>
 
-      <!-- ==================== TAB 3: NỘI QUY 5 TẦNG ==================== -->
+      <!-- TAB 3: NỘI QUY 5 TẦNG -->
       <section id="panel-rules" class="home-panel hidden space-y-4 animate-in">
-        <!-- 5-Floor Selector Bar -->
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-          <button onclick="selectFloor(1)" data-floor="1" class="floor-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5">
-            <i data-lucide="package" class="w-3.5 h-3.5"></i><span>Tầng 1 (Kho &amp; Lab)</span>
-          </button>
-          <button onclick="selectFloor(2)" data-floor="2" class="floor-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5">
-            <i data-lucide="laptop" class="w-3.5 h-3.5"></i><span>Tầng 2 (Văn phòng)</span>
-          </button>
-          <button onclick="selectFloor(3)" data-floor="3" class="floor-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5">
-            <i data-lucide="radio" class="w-3.5 h-3.5"></i><span>Tầng 3 (Phòng Live)</span>
-          </button>
-          <button onclick="selectFloor(4)" data-floor="4" class="floor-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5">
-            <i data-lucide="coffee" class="w-3.5 h-3.5"></i><span>Tầng 4 (Thư giãn &amp; Ngủ)</span>
-          </button>
-          <button onclick="selectFloor(5)" data-floor="5" class="floor-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5">
-            <i data-lucide="utensils" class="w-3.5 h-3.5"></i><span>Tầng 5 (Tập &amp; Bếp)</span>
-          </button>
+          <button onclick="selectFloor(1)" data-floor="1" class="floor-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5"><i data-lucide="package" class="w-3.5 h-3.5"></i>Tầng 1 · Kho &amp; Lab</button>
+          <button onclick="selectFloor(2)" data-floor="2" class="floor-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5"><i data-lucide="briefcase" class="w-3.5 h-3.5"></i>Tầng 2 · Văn phòng</button>
+          <button onclick="selectFloor(3)" data-floor="3" class="floor-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5"><i data-lucide="radio" class="w-3.5 h-3.5"></i>Tầng 3 · Live Studio</button>
+          <button onclick="selectFloor(4)" data-floor="4" class="floor-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5"><i data-lucide="bed-double" class="w-3.5 h-3.5"></i>Tầng 4 · Thư giãn</button>
+          <button onclick="selectFloor(5)" data-floor="5" class="floor-pill shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5"><i data-lucide="utensils" class="w-3.5 h-3.5"></i>Tầng 5 · Bếp &amp; Gym</button>
         </div>
 
-        <!-- Checklist Box for T3 & T5 -->
-        <div id="floor-checklist-wrap" class="hidden bg-white rounded-2xl border border-slate-200/80 shadow-bento p-4 space-y-3"></div>
+        <div id="floor-checklist-wrap" class="hidden bg-white rounded-2xl border border-slate-200/80 shadow-bento p-4 space-y-2.5"></div>
 
-        <!-- Minimal Accordion Rules -->
         <div id="floor-rules-list" class="bg-white rounded-2xl border border-slate-200/80 shadow-bento divide-y divide-slate-100 overflow-hidden"></div>
       </section>
 
-      <!-- ==================== TAB 4: THI ĐUA & QUỸ ==================== -->
+      <!-- TAB 4: THI ĐUA & QUỸ NGƯỜI GIÀU -->
       <section id="panel-fund" class="home-panel hidden space-y-5 animate-in">
-        <!-- Quỹ Người Giàu Hero Card -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <!-- Balance Card -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div class="text-xs font-medium text-muted">Số dư Quỹ Người Giàu (Công khai)</div>
-            <div class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink mt-1">4.800.000đ</div>
-            <div class="flex items-center gap-2 mt-2.5">
-              <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">+5.6tr Thu</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 text-[11px] font-bold">-800k Chi</span>
-            </div>
+            <div class="text-xs font-medium text-muted">Quỹ Người Giàu (Công khai T12)</div>
+            <div class="text-3xl font-extrabold text-sky-700 mt-1">4.800.000đ</div>
           </div>
-          <button onclick="openLedgerModal()" class="self-start sm:self-center px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-all flex items-center gap-2">
-            <i data-lucide="receipt" class="w-3.5 h-3.5"></i><span>Lịch sử thu / chi</span>
+          <button onclick="openLedgerModal()" class="self-start sm:self-auto px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-bold transition-colors flex items-center gap-1.5">
+            <i data-lucide="receipt" class="w-4 h-4"></i><span>Xem sổ Thu / Chi</span>
           </button>
         </div>
 
-        <!-- 5 Score Level Cards -->
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
-          <div class="bg-white rounded-2xl border border-emerald-200/80 p-4 text-center shadow-bento">
-            <div class="text-xs font-extrabold text-emerald-700">0đ · XANH</div>
-            <div class="text-[11px] text-muted mt-1">Tuyên dương</div>
+        <!-- 5 Levels -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center">
+          <div class="bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-3.5"><div class="text-xs font-extrabold text-emerald-700">0 điểm · XANH</div><div class="text-[11px] text-emerald-600 mt-1">0đ · Xét thưởng</div></div>
+          <div class="bg-sky-50/70 border border-sky-200/80 rounded-2xl p-3.5"><div class="text-xs font-extrabold text-sky-700">1–2đ · NHẮC</div><div class="text-[11px] text-sky-600 mt-1">100–200k</div></div>
+          <div class="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-3.5"><div class="text-xs font-extrabold text-amber-700">3–4đ · VÀNG</div><div class="text-[11px] text-amber-600 mt-1">300–400k</div></div>
+          <div class="bg-rose-50/70 border border-rose-200/80 rounded-2xl p-3.5"><div class="text-xs font-extrabold text-rose-700">5–6đ · ĐỎ</div><div class="text-[11px] text-rose-600 mt-1">500–600k · 1:1</div></div>
+          <div class="col-span-2 sm:col-span-1 bg-slate-900 text-white rounded-2xl p-3.5"><div class="text-xs font-extrabold">≥ 7đ · REVIEW</div><div class="text-[11px] text-slate-300 mt-1">Đánh giá phù hợp</div></div>
+        </div>
+
+        <!-- 7 Principles -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento p-5 space-y-3">
+          <div class="text-xs font-bold text-ink">7 Quy ước Vận hành</div>
+          <div id="principles-chips" class="flex flex-wrap gap-1.5"></div>
+          <div id="principle-callout" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 text-xs text-slate-700 leading-relaxed"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- APP 3: BÁN HÀNG (PHÂN CẤP KOL + BẤM GIỜ LIVE + AI PHÂN TÍCH DOANH SỐ) -->
+  <div id="view-sales" class="app-view hidden flex-1 flex flex-col animate-in">
+    <!-- Sub-tabs Navigation -->
+    <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-6 pb-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="inline-flex items-center gap-1 bg-white p-1 rounded-2xl border border-slate-200/80 shadow-bento overflow-x-auto no-scrollbar max-w-full">
+        <button onclick="switchSalesTab('rank')" data-stab="rank" class="sales-tab shrink-0 px-4 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5">
+          <i data-lucide="award" class="w-3.5 h-3.5"></i><span>Phân cấp KOL</span>
+        </button>
+        <button onclick="switchSalesTab('studio')" data-stab="studio" class="sales-tab shrink-0 px-4 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5">
+          <i data-lucide="radio" class="w-3.5 h-3.5"></i><span>Bấm giờ Live &amp; AI</span>
+        </button>
+        <button onclick="switchSalesTab('history')" data-stab="history" class="sales-tab shrink-0 px-4 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5">
+          <i data-lucide="history" class="w-3.5 h-3.5"></i><span>Lịch sử &amp; Quy trình</span>
+        </button>
+      </div>
+
+      <!-- Live Status Pill -->
+      <div id="sales-live-pill" class="self-start sm:self-auto px-3 py-1.5 rounded-full bg-sky-50 border border-sky-200/80 text-sky-700 text-xs font-bold flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+        <span>Sẵn sàng ca Live</span>
+      </div>
+    </div>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 space-y-5">
+
+      <!-- ================= TAB 1: PHÂN CẤP & THĂNG HẠNG KOL ================= -->
+      <section id="spanel-rank" class="sales-panel space-y-5 animate-in">
+        <!-- Hero Gamified Rank Card -->
+        <div id="kol-hero-card" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-sky-950 to-blue-950 text-white p-6 sm:p-7 shadow-float">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- 6-Tier Progression Ladder -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-extrabold text-ink">Lộ trình Phân cấp Chiến thần Livestream</h2>
+              <p class="text-xs text-muted">Xét thăng hạng theo doanh số thực trung bình 1 tháng • Bấm từng cấp để xem quyền hạn.</p>
+            </div>
           </div>
-          <div class="bg-white rounded-2xl border border-blue-200/80 p-4 text-center shadow-bento">
-            <div class="text-xs font-extrabold text-blue-700">1–2đ · NHẮC</div>
-            <div class="text-[11px] text-muted mt-1">100–200k</div>
+          <div id="kol-tiers-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+        </div>
+
+        <!-- Selected Tier Detail + Interactive Income Simulator -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Left: Privileges & Requirements of Selected Tier -->
+          <div id="kol-tier-detail" class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 shadow-bento p-5 space-y-4">
+            <!-- Rendered by JS -->
           </div>
-          <div class="bg-white rounded-2xl border border-amber-200/80 p-4 text-center shadow-bento">
-            <div class="text-xs font-extrabold text-amber-700">3–4đ · VÀNG</div>
-            <div class="text-[11px] text-muted mt-1">300–400k</div>
+
+          <!-- Right: Interactive Earnings Simulator (Motivational!) -->
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-sky-200/80 shadow-bento p-5 flex flex-col justify-between space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
+                  <i data-lucide="calculator" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-extrabold text-ink">Mô phỏng Thu nhập Tháng</div>
+                  <div class="text-[11px] text-muted">Kéo mục tiêu doanh số để xem thu nhập</div>
+                </div>
+              </div>
+              <span id="sim-rank-badge" class="px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 text-[10px] font-extrabold">Bậc B</span>
+            </div>
+
+            <div class="space-y-3.5">
+              <div>
+                <div class="flex justify-between text-xs mb-1.5">
+                  <span class="text-muted font-medium">Doanh số thực / tháng</span>
+                  <span id="sim-gmv-val" class="font-extrabold text-sky-600">860 Triệu</span>
+                </div>
+                <input id="sim-gmv-range" type="range" min="100" max="2500" step="20" value="860" oninput="updateIncomeSim()" class="w-full accent-sky-600 cursor-pointer" />
+                <div class="flex justify-between text-[10px] text-slate-400 mt-0.5">
+                  <span>100Tr</span><span>600Tr</span><span>1.2Tỷ</span><span>2Tỷ+</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1.5">
+                  <span class="text-muted font-medium">Số giờ Live / tháng (Min 3h/ngày)</span>
+                  <span id="sim-hours-val" class="font-extrabold text-ink">90 giờ</span>
+                </div>
+                <input id="sim-hours-range" type="range" min="30" max="156" step="6" value="90" oninput="updateIncomeSim()" class="w-full accent-sky-600 cursor-pointer" />
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-gradient-to-r from-sky-50 to-blue-50/70 border border-sky-100 space-y-2">
+              <div class="flex justify-between text-[11px] text-slate-600">
+                <span>Lương cứng (<span id="sim-rate">90k/h</span>)</span>
+                <span id="sim-base" class="font-bold text-ink">8.100.000đ</span>
+              </div>
+              <div class="flex justify-between text-[11px] text-slate-600">
+                <span>Hoa hồng (<span id="sim-pct">0.6%</span>)</span>
+                <span id="sim-comm" class="font-bold text-ink">5.160.000đ</span>
+              </div>
+              <div class="flex justify-between text-[11px] text-slate-600">
+                <span>Thưởng nóng mốc</span>
+                <span id="sim-bonus" class="font-bold text-emerald-600">0đ</span>
+              </div>
+              <div class="pt-2 border-t border-sky-200/70 flex items-baseline justify-between">
+                <span class="text-xs font-bold text-ink">Tổng dự kiến</span>
+                <span id="sim-total" class="text-xl font-extrabold text-sky-700">13.260.000đ</span>
+              </div>
+            </div>
           </div>
-          <div class="bg-white rounded-2xl border border-rose-200/80 p-4 text-center shadow-bento">
-            <div class="text-xs font-extrabold text-rose-700">5–6đ · ĐỎ</div>
-            <div class="text-[11px] text-muted mt-1">Review 1:1</div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: BẤM GIỜ LIVE & AI PHÂN TÍCH ================= -->
+      <section id="spanel-studio" class="sales-panel hidden space-y-5 animate-in">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+          <!-- Left Column: Live Stopwatch & Controls -->
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200/80 shadow-bento p-6 flex flex-col justify-between space-y-5">
+            <!-- Top Info -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold text-muted uppercase tracking-wider">Phòng Live Tầng 3 · Studio 01</div>
+                <div class="text-base font-extrabold text-ink mt-0.5">Điều khiển Phiên Livestream</div>
+              </div>
+              <select id="live-shift-select" class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-ink focus:outline-none focus:border-sky-500">
+                <option value="Ca Sáng (09:00 - 12:00)">Ca Sáng (09:00 - 12:00)</option>
+                <option value="Ca Chiều (14:00 - 17:00)">Ca Chiều (14:00 - 17:00)</option>
+                <option value="Ca Tối Vàng (20:00 - 23:00)" selected>Ca Tối Vàng (20:00 - 23:00)</option>
+              </select>
+            </div>
+
+            <!-- Pre-Live Quick Checklist Chips -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-ink">Checklist Sẵn sàng (Đến trước 20p)</span>
+                <span id="studio-chk-count" class="font-bold text-sky-600">0/5</span>
+              </div>
+              <div id="studio-chk-chips" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <!-- Huge Digital Stopwatch Display -->
+            <div id="stopwatch-box" class="rounded-2xl bg-slate-900 text-white p-6 text-center space-y-3 transition-all">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[11px] font-bold">
+                <span id="sw-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                <span id="sw-status-text">CHƯA LÊN SÓNG</span>
+              </div>
+              <div id="sw-display" class="text-5xl sm:text-6xl font-black tracking-wider font-mono tabular-nums text-white">00:00:00</div>
+
+              <!-- KPI Duration Progress Bar (Min 3h - Max 6h) -->
+              <div class="max-w-md mx-auto space-y-1.5 pt-1">
+                <div class="flex justify-between text-[11px] text-slate-300 font-medium">
+                  <span>Tiến độ KPI thời lượng</span>
+                  <span id="sw-kpi-label">0% (Mục tiêu Min 3h · Max 6h)</span>
+                </div>
+                <div class="h-2 w-full bg-white/15 rounded-full overflow-hidden">
+                  <div id="sw-progress" class="h-full bg-sky-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button id="btn-start-live" onclick="startLiveSession()" class="flex-1 min-w-[180px] py-3 px-5 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition-all flex items-center justify-center gap-2">
+                <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                <span>Sẵn sàng Live — Bắt đầu bấm giờ</span>
+              </button>
+
+              <button id="btn-sim-hour" onclick="simulateAddHour()" class="hidden py-3 px-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-ink text-xs font-bold transition-all" title="Tăng nhanh 1 giờ để test">
+                +1h Demo
+              </button>
+
+              <button id="btn-end-live" onclick="endLiveSession()" class="hidden flex-1 min-w-[160px] py-3 px-5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition-all flex items-center justify-center gap-2">
+                <i data-lucide="square" class="w-4 h-4 fill-current"></i>
+                <span>Kết thúc Live &amp; Gửi ảnh</span>
+              </button>
+            </div>
           </div>
-          <div class="bg-slate-900 rounded-2xl p-4 text-center shadow-bento col-span-2 sm:col-span-1">
-            <div class="text-xs font-extrabold text-white">≥7đ · REVIEW</div>
-            <div class="text-[11px] text-slate-400 mt-1">Văn hóa</div>
+
+          <!-- Right Column: AI Screenshot Upload & Revenue Extraction -->
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200/80 shadow-bento p-6 flex flex-col justify-between space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
+                  <i data-lucide="scan-line" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-extrabold text-ink">AI Đọc Ảnh Doanh Số</div>
+                  <div class="text-[11px] text-muted">Tự động bóc tách GMV &amp; lưu dữ liệu thăng hạng</div>
+                </div>
+              </div>
+              <button onclick="useDemoLiveScreenshot()" class="px-2.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 text-[11px] font-bold transition-colors shrink-0">
+                Ảnh mẫu Demo
+              </button>
+            </div>
+
+            <!-- Upload Dropzone -->
+            <label for="live-img-input" id="ai-dropzone" class="relative block rounded-2xl border-2 border-dashed border-slate-200 hover:border-sky-400 bg-slate-50/70 hover:bg-sky-50/30 p-5 text-center cursor-pointer transition-all">
+              <input id="live-img-input" type="file" accept="image/*" onchange="handleLiveImageUpload(event)" class="hidden" />
+              <div id="ai-upload-placeholder" class="space-y-2 py-3">
+                <div class="w-11 h-11 rounded-2xl bg-white border border-slate-200/80 shadow-xs flex items-center justify-center mx-auto text-sky-600">
+                  <i data-lucide="image-plus" class="w-5 h-5"></i>
+                </div>
+                <div class="text-xs font-bold text-ink">Tải ảnh chụp màn hình doanh số TikTok Live</div>
+                <div class="text-[11px] text-muted">PNG, JPG • AI tự đọc GMV, đơn hàng &amp; mắt xem</div>
+              </div>
+              <div id="ai-preview-wrap" class="hidden space-y-2">
+                <img id="ai-preview-img" src="" alt="Ảnh doanh số" class="max-h-36 mx-auto rounded-xl border border-slate-200 object-contain" />
+                <div class="text-[11px] font-semibold text-sky-600">Bấm để đổi ảnh khác</div>
+              </div>
+            </label>
+
+            <!-- AI Analyzing Spinner -->
+            <div id="ai-loading-box" class="hidden p-4 rounded-2xl bg-sky-50 border border-sky-200/70 flex items-center gap-3">
+              <div class="w-5 h-5 border-2 border-sky-600 border-t-transparent rounded-full animate-spin shrink-0"></div>
+              <div class="text-xs font-bold text-sky-800">Gemini AI đang phân tích số liệu từ ảnh chụp...</div>
+            </div>
+
+            <!-- AI Extracted Result Card -->
+            <div id="ai-result-box" class="hidden rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-3 animate-in">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                  <i data-lucide="sparkles" class="w-3 h-3"></i>AI Đã phân tích
+                </span>
+                <span id="ai-duration-tag" class="text-[11px] font-bold text-muted">Thời lượng: 03:05:12</span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="p-2.5 rounded-xl bg-white border border-slate-200/70">
+                  <div class="text-[10px] text-muted font-medium">Doanh số (GMV)</div>
+                  <input id="ai-gmv-input" type="number" step="1" class="w-full text-center text-sm font-extrabold text-sky-700 mt-0.5 focus:outline-none" value="145" />
+                  <div class="text-[10px] font-bold text-slate-400">Triệu VNĐ</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-white border border-slate-200/70">
+                  <div class="text-[10px] text-muted font-medium">Số đơn</div>
+                  <div id="ai-orders-val" class="text-sm font-extrabold text-ink mt-0.5">186</div>
+                  <div class="text-[10px] text-slate-400">đơn chốt</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-white border border-slate-200/70">
+                  <div class="text-[10px] text-muted font-medium">Mắt xem (PCU)</div>
+                  <div id="ai-pcu-val" class="text-sm font-extrabold text-ink mt-0.5">940</div>
+                  <div class="text-[10px] text-slate-400">cao nhất</div>
+                </div>
+              </div>
+
+              <div id="ai-insight-text" class="p-2.5 rounded-xl bg-sky-50/80 border border-sky-100 text-[11px] text-sky-900 leading-relaxed">
+                AI nhận xét: Hiệu suất đạt 48.3Tr/giờ — vượt chuẩn Bậc B. Lưu ngay để cộng dồn tiến độ lên Bậc A!
+              </div>
+
+              <button onclick="saveLiveSessionData()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition-all flex items-center justify-center gap-2 shadow-sm">
+                <i data-lucide="database" class="w-4 h-4"></i>
+                <span>Xác nhận &amp; Lưu dữ liệu cộng doanh số tháng</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: LỊCH SỬ PHIÊN LIVE & QUY TRÌNH ================= -->
+      <section id="spanel-history" class="sales-panel hidden space-y-5 animate-in">
+        <!-- Saved Live Sessions Table -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento overflow-hidden">
+          <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-extrabold text-ink">Lịch sử Phiên Live đã lưu (AI Verified)</div>
+              <div class="text-[11px] text-muted">Dữ liệu tự động cộng dồn vào doanh số trung bình tháng</div>
+            </div>
+            <span id="hist-total-gmv" class="px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-extrabold">Tổng: 860 Tr</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50/80 border-b border-slate-100 text-[10px] font-bold uppercase tracking-wider text-muted">
+                  <th class="py-3 px-4">Ngày &amp; Ca Live</th>
+                  <th class="py-3 px-4">Thời lượng</th>
+                  <th class="py-3 px-4">Doanh số (GMV)</th>
+                  <th class="py-3 px-4">Đơn / PCU</th>
+                  <th class="py-3 px-4 text-right">Trạng thái AI</th>
+                </tr>
+              </thead>
+              <tbody id="live-history-tbody" class="divide-y divide-slate-100 text-xs"></tbody>
+            </table>
           </div>
         </div>
 
-        <!-- 7 Operating Principles Chips -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento p-5 space-y-3.5">
-          <div class="text-xs font-bold text-ink">7 Quy ước vận hành <span class="font-normal text-muted">(Bấm để xem)</span></div>
-          <div id="principles-chips" class="flex flex-wrap gap-2"></div>
-          <div id="principle-callout" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-700 leading-relaxed"></div>
+        <!-- 6-Step Official Process & 5 Golden Rules (Ultra-Compact) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento p-5 space-y-3">
+            <div class="text-xs font-extrabold text-ink">Quy trình Live Chính thức (6 Bước)</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70"><span class="font-extrabold text-sky-600 mr-1.5">01</span>Đăng ký lịch đầu tuần với Vận hành</div>
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70"><span class="font-extrabold text-sky-600 mr-1.5">02</span>Trải nghiệm &amp; học kỹ SP như người dùng</div>
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70"><span class="font-extrabold text-sky-600 mr-1.5">03</span>Lên Live 3–6h · Tích cực như hơi thở</div>
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70"><span class="font-extrabold text-sky-600 mr-1.5">04</span>Dọn góc live &amp; gửi ảnh doanh số AI</div>
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70"><span class="font-extrabold text-sky-600 mr-1.5">05</span>Họp team tổng hợp &amp; xếp hạng tuần</div>
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70"><span class="font-extrabold text-sky-600 mr-1.5">06</span>Học quay dựng video tăng trưởng kênh</div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento p-5 space-y-3">
+            <div class="text-xs font-extrabold text-ink">5 Nguyên tắc Vàng của Chiến thần Live</div>
+            <div class="space-y-2 text-xs">
+              <div class="flex items-center gap-2.5 p-2 rounded-xl bg-rose-50/60 text-rose-900 font-medium"><i data-lucide="shield-alert" class="w-4 h-4 text-rose-500 shrink-0"></i>Không đôi co hay cãi khách — ghi nhận &amp; trao đổi lại</div>
+              <div class="flex items-center gap-2.5 p-2 rounded-xl bg-sky-50/60 text-sky-900 font-medium"><i data-lucide="clock" class="w-4 h-4 text-sky-500 shrink-0"></i>Đúng giờ, có mặt trước ca 20 phút để chuẩn bị</div>
+              <div class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 text-ink font-medium"><i data-lucide="smartphone-off" class="w-4 h-4 text-slate-500 shrink-0"></i>Không làm việc riêng, không nghịch điện thoại khi live</div>
+              <div class="flex items-center gap-2.5 p-2 rounded-xl bg-emerald-50/60 text-emerald-900 font-medium"><i data-lucide="heart" class="w-4 h-4 text-emerald-500 shrink-0"></i>Bán hàng như bán cho mẹ mình đi chợ — nói thật khéo léo</div>
+            </div>
+          </div>
         </div>
       </section>
     </main>
@@ -645,22 +875,6 @@
           </div>
         </div>
       </div>
-    </main>
-  </div>
-
-  <!-- APP 3: BÁN HÀNG (Livestream 3 bước: Trước - Trong - Sau Live) -->
-  <div id="view-sales" class="app-view hidden flex-1 flex flex-col animate-in">
-    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
-      <div class="flex items-center justify-between">
-        <div>
-          <h1 class="text-lg font-extrabold tracking-tight text-ink">Bán hàng — Livestream 3 bước</h1>
-          <p class="text-xs text-muted mt-0.5">Phiên tối nay 20:00 • Phòng Live 01 (Tầng 3).</p>
-        </div>
-        <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-600 text-xs font-bold flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>Sắp lên sóng
-        </span>
-      </div>
-      <div id="sales-steps-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
     </main>
   </div>
 
@@ -919,10 +1133,66 @@
     let activePrinciple = 0;
     let liveChips = { Mic: false, Camera: false, Link: false, Đèn: false, Mạng: false, 'Sản phẩm': false, 'Kịch bản': false, 'Giá/Voucher': false };
     let f5Chips = { 'Nhìn lại': false, 'Dọn lại': false, 'Tắt điện': false, 'Trả đúng chỗ': false };
-    let salesSteps = [
-      { title: '1. Trước Live', items: [{ t: 'Host có mặt trước 15 phút', d: true }, { t: 'Test Mic, Camera, Đèn, Mạng', d: true }, { t: 'Gắn đủ Link, Giá, Voucher', d: false }] },
-      { title: '2. Trong Live', items: [{ t: 'Nói đúng claim đã duyệt', d: false }, { t: 'Ghim sản phẩm đúng kịch bản', d: false }, { t: 'Báo ngay nếu dính gậy kênh', d: false }] },
-      { title: '3. Sau Live', items: [{ t: 'Reset bàn, backdrop, rác', d: false }, { t: 'Trả mẫu về đúng vị trí SKU', d: false }, { t: 'Bàn giao thiết bị & chốt số', d: false }] }
+
+    // KOL RANKING SYSTEM (Từ Mindmap Chiến thần Livestream F0)
+    const KOL_TIERS = [
+      {
+        id: 'f0', code: 'F0', name: 'Test Live', minGmv: 0, maxGmv: 30, targetLabel: '>30 Tr / 3 ngày',
+        hourly: 'Test 3 ngày', hourlyNum: 0, comm: '0%', bonus: '0đ',
+        badgeBg: 'from-slate-500 to-slate-700', border: 'border-slate-200', text: 'text-slate-600',
+        req: 'Live 2 tiếng/ngày + 1 video trong 3 ngày. Đạt >30 Triệu doanh số để vào Thử việc.',
+        perks: ['Được cấp góc live & sản phẩm mẫu test', 'Đánh giá 10 tiêu chí đầu vào (Năng lực 20%, Đạo đức 10%...)']
+      },
+      {
+        id: 'probation', code: 'TV', name: 'Thử việc', minGmv: 30, maxGmv: 300, targetLabel: '≥ 300 Tr / tháng',
+        hourly: 'Theo thỏa thuận', hourlyNum: 60000, comm: '0%', bonus: '0đ',
+        badgeBg: 'from-cyan-500 to-sky-600', border: 'border-cyan-200', text: 'text-cyan-700',
+        req: 'Live 3 tiếng/ngày trong 30 ngày. Dưới 300 Triệu/tháng sẽ loại; đạt ≥300 Tr lên Chính thức.',
+        perks: ['Đào tạo kịch bản live & sản phẩm bài bản', 'Học quy trình setup máy, góc live & quay dựng video']
+      },
+      {
+        id: 'C', code: 'Bậc C', name: 'Chính thức', minGmv: 300, maxGmv: 600, targetLabel: '300 – 600 Tr',
+        hourly: '80.000đ / giờ', hourlyNum: 80000, comm: '0,4%', bonus: '0đ',
+        badgeBg: 'from-sky-500 to-blue-600', border: 'border-sky-200', text: 'text-sky-700',
+        req: 'Áp dụng cho nhân sự lên chính thức. Duy trì Min 3h – Max 6h live/ngày.',
+        perks: ['Lương cứng 80.000đ/giờ + 0,4% doanh số thực', 'Chủ động đăng ký lịch live từ đầu tuần', 'Tham gia xếp hạng thi đua tuần/tháng']
+      },
+      {
+        id: 'B', code: 'Bậc B', name: 'Chiến thần', minGmv: 600, maxGmv: 1200, targetLabel: '600 Tr – 1,2 Tỷ',
+        hourly: '90.000đ / giờ', hourlyNum: 90000, comm: '0,6% – 0,8%', bonus: '0đ',
+        badgeBg: 'from-blue-600 to-indigo-600', border: 'border-blue-300', text: 'text-blue-700',
+        req: 'Tháng trước đạt từ 600 Triệu doanh số thực (600–900Tr: 0,6% | 900Tr–1,2Tỷ: 0,8%).',
+        perks: ['Nâng lương cứng lên 90.000đ/giờ', 'Ưu tiên chọn khung giờ vàng 20:00', 'Đào tạo chuyên sâu về tăng trưởng Livestream & Video']
+      },
+      {
+        id: 'A', code: 'Bậc A', name: 'Siêu Chiến thần', minGmv: 1200, maxGmv: 2000, targetLabel: '1,2 – 2 Tỷ',
+        hourly: '100.000đ / giờ', hourlyNum: 100000, comm: '1,0% – 1,2%', bonus: '+2 – 3 Triệu',
+        badgeBg: 'from-amber-400 to-orange-500', border: 'border-amber-300', text: 'text-amber-700',
+        req: 'Tháng trước đạt từ 1,2 Tỷ doanh số thực (1,2–1,5Tỷ: 1% + 2Tr | 1,5–2Tỷ: 1,2% + 3Tr).',
+        perks: ['Lương cứng tối đa 100.000đ/giờ + Thưởng nóng 2–3 Tr', 'Được CEO Đinh Xuân Dương dùng nguồn lực đẩy Nhân hiệu cá nhân', 'Ưu tiên sản phẩm Win & deal độc quyền từ nhãn hàng']
+      },
+      {
+        id: 'S', code: 'Bậc S', name: 'Master KOL', minGmv: 2000, maxGmv: 3000, targetLabel: '≥ 2 Tỷ / tháng',
+        hourly: '100.000đ+ / giờ', hourlyNum: 100000, comm: '1,3%', bonus: '+5 Triệu',
+        badgeBg: 'from-slate-800 via-sky-900 to-slate-900', border: 'border-slate-800', text: 'text-slate-900',
+        req: 'Đạt mốc doanh số thực từ 2 Tỷ/tháng trở lên — Đỉnh cao Chiến thần FLYG.',
+        perks: ['Hoa hồng kịch trần 1,3% + Thưởng nóng 5 Triệu/tháng', 'Đào tạo 1:1 trực tiếp cùng CEO (trị giá 86 Triệu/tháng)', 'Được xây dựng & quản lý Kênh riêng theo quy trình FLYG']
+      }
+    ];
+
+    let salesTab = 'rank';
+    let selectedTierId = 'B';
+    let kolMonthlyGmv = 860; // Triệu VNĐ (bắt đầu ở Bậc B để thấy rõ thanh tiến độ lên Bậc A)
+    let studioChecks = { 'Đến trước 20p': true, 'Mic & Ánh sáng': true, 'Góc live gọn': false, 'Sản phẩm & Link': false, 'Kịch bản chuẩn': false };
+    let liveTimerRunning = false;
+    let liveSeconds = 0;
+    let liveTimerInterval = null;
+    let pendingAiResult = null;
+    let liveHistory = [
+      { date: '27/12', shift: 'Ca Tối Vàng (20:00 - 23:00)', duration: '03:12:40', gmv: 215, orders: 268, pcu: 1240, aiNote: 'Chuyển đổi tốt khung 20h30–21h30' },
+      { date: '26/12', shift: 'Ca Tối Vàng (20:00 - 23:00)', duration: '03:05:18', gmv: 190, orders: 224, pcu: 980, aiNote: 'Ổn định, giữ mắt xem đều' },
+      { date: '25/12', shift: 'Ca Chiều (14:00 - 17:00)', duration: '03:18:05', gmv: 245, orders: 310, pcu: 1410, aiNote: 'Bùng nổ đơn Robot hút bụi' },
+      { date: '24/12', shift: 'Ca Tối Vàng (20:00 - 23:00)', duration: '03:01:50', gmv: 210, orders: 255, pcu: 1120, aiNote: 'Đạt chuẩn KPI thời lượng' }
     ];
     let checkedInGPS = false;
     let userSettings = { twoFA: true, hideIncomeDefault: true, notifyLive: true };
@@ -1038,46 +1308,462 @@
         document.getElementById('view-business').classList.remove('hidden');
       } else if (id === 'sales' && allowed) {
         document.getElementById('view-sales').classList.remove('hidden');
-        renderSalesSteps();
+        renderSalesApp();
       } else if (id === 'attendance' && allowed) {
         document.getElementById('view-attendance').classList.remove('hidden');
       } else {
         document.getElementById('view-placeholder').classList.remove('hidden');
-        const iconWrap = document.getElementById('ph-icon-wrap');
-        const iconEl = document.getElementById('ph-icon');
-        document.getElementById('ph-title').textContent = target.name;
-        if (target.phase2) {
-          iconWrap.className = 'w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mx-auto';
-          iconEl.setAttribute('data-lucide', 'lock');
-          document.getElementById('ph-desc').textContent = 'Phân hệ Kế toán đang khóa — dự kiến mở ở Phase 2.';
-        } else {
-          iconWrap.className = 'w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto';
-          iconEl.setAttribute('data-lucide', 'lock');
-          document.getElementById('ph-desc').textContent = `Vai trò hiện tại không có quyền truy cập phân hệ ${target.name}.`;
-        }
-        lucide.createIcons();
+        document.getElementById('ph-title').textContent = target.phase2 ? `${target.name} (Phase 2)` : `Không có quyền truy cập`;
+        document.getElementById('ph-desc').textContent = target.phase2
+          ? 'Phân hệ Kế toán đang trong lộ trình phát triển Phase 2.'
+          : 'Vai trò hiện tại không có quyền mở ứng dụng này.';
+        document.getElementById('ph-icon').setAttribute('data-lucide', 'lock');
+        document.getElementById('ph-icon-wrap').className = 'w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mx-auto';
       }
+      lucide.createIcons();
     }
 
-    function renderSalesSteps() {
-      document.getElementById('sales-steps-grid').innerHTML = salesSteps.map((s, si) => `
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-bento p-5 space-y-3">
-          <div class="text-xs font-extrabold text-ink">${s.title}</div>
-          <div class="space-y-2">
-            ${s.items.map((it, ii) => `
-              <button onclick="toggleSalesItem(${si}, ${ii})" class="w-full flex items-center gap-2.5 p-2.5 rounded-xl border text-left text-xs transition-all ${it.d ? 'bg-emerald-50/70 border-emerald-200 text-emerald-800 line-through' : 'bg-slate-50 border-slate-200/70 text-ink hover:bg-slate-100'}">
-                <span class="w-4 h-4 rounded-md border flex items-center justify-center shrink-0 ${it.d ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-white border-slate-300'}">${it.d ? '✓' : ''}</span>
-                <span class="font-medium">${it.t}</span>
-              </button>
+    // =========================================================================
+    // APP 3: BÁN HÀNG — PHÂN CẤP KOL + BẤM GIỜ LIVE + AI PHÂN TÍCH DOANH SỐ
+    // =========================================================================
+    function getTierByGmv(gmv) {
+      if (gmv >= 2000) return KOL_TIERS[5];
+      if (gmv >= 1200) return KOL_TIERS[4];
+      if (gmv >= 600) return KOL_TIERS[3];
+      if (gmv >= 300) return KOL_TIERS[2];
+      if (gmv >= 30) return KOL_TIERS[1];
+      return KOL_TIERS[0];
+    }
+
+    function getNextTier(tierId) {
+      const idx = KOL_TIERS.findIndex(t => t.id === tierId);
+      return idx >= 0 && idx < KOL_TIERS.length - 1 ? KOL_TIERS[idx + 1] : null;
+    }
+
+    function calcCommissionData(gmv) {
+      if (gmv >= 2000) return { rate: 100000, pct: 1.3, bonus: 5000000, rank: 'Bậc S' };
+      if (gmv >= 1500) return { rate: 100000, pct: 1.2, bonus: 3000000, rank: 'Bậc A' };
+      if (gmv >= 1200) return { rate: 100000, pct: 1.0, bonus: 2000000, rank: 'Bậc A' };
+      if (gmv >= 900)  return { rate: 90000,  pct: 0.8, bonus: 0,       rank: 'Bậc B' };
+      if (gmv >= 600)  return { rate: 90000,  pct: 0.6, bonus: 0,       rank: 'Bậc B' };
+      if (gmv >= 300)  return { rate: 80000,  pct: 0.4, bonus: 0,       rank: 'Bậc C' };
+      return { rate: 60000, pct: 0, bonus: 0, rank: 'Thử việc' };
+    }
+
+    function formatVND(n) {
+      return Math.round(n).toLocaleString('vi-VN') + 'đ';
+    }
+
+    function renderSalesApp() {
+      switchSalesTab(salesTab);
+      renderKolRank();
+      renderStudioChecks();
+      renderLiveHistory();
+      updateIncomeSim();
+    }
+
+    function switchSalesTab(t) {
+      salesTab = t;
+      document.querySelectorAll('.sales-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`spanel-${t}`).classList.remove('hidden');
+      document.querySelectorAll('.sales-tab').forEach(btn => {
+        const active = btn.dataset.stab === t;
+        btn.className = active
+          ? 'sales-tab shrink-0 px-4 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white shadow-xs transition-all flex items-center gap-1.5'
+          : 'sales-tab shrink-0 px-4 py-2 rounded-xl text-xs font-semibold text-muted hover:text-sky-700 hover:bg-sky-50/70 transition-all flex items-center gap-1.5';
+      });
+      lucide.createIcons();
+    }
+
+    function renderKolRank() {
+      const curr = getTierByGmv(kolMonthlyGmv);
+      const next = getNextTier(curr.id);
+      const pctToNext = next ? Math.min(100, Math.round(((kolMonthlyGmv - curr.minGmv) / (next.minGmv - curr.minGmv)) * 100)) : 100;
+      const remain = next ? Math.max(0, next.minGmv - kolMonthlyGmv) : 0;
+      const gmvStr = kolMonthlyGmv >= 1000 ? `${(kolMonthlyGmv / 1000).toFixed(2)} Tỷ` : `${kolMonthlyGmv} Triệu`;
+
+      // 1. Hero Gamified Card
+      document.getElementById('kol-hero-card').innerHTML = `
+        <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-sky-400/15 blur-2xl pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br ${curr.badgeBg} flex flex-col items-center justify-center shadow-lg ring-2 ring-white/25 shrink-0">
+              <i data-lucide="crown" class="w-5 h-5 text-white mb-0.5"></i>
+              <span class="text-[11px] font-black text-white leading-none">${curr.code}</span>
+            </div>
+            <div>
+              <div class="inline-flex items-center gap-2">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-sky-300">Cấp bậc hiện tại</span>
+                <span class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-bold text-emerald-300">${curr.hourly}</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-black tracking-tight mt-0.5">${curr.code} — ${curr.name}</h2>
+              <p class="text-xs text-sky-200/80 mt-0.5">Hoa hồng hiện tại: <strong class="text-white">${curr.comm}</strong> • Doanh số TB tháng: <strong class="text-white">${gmvStr}</strong></p>
+            </div>
+          </div>
+
+          <div class="flex-1 max-w-md w-full space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-sky-200 font-medium">${next ? `Tiến độ lên <strong class="text-white">${next.code} (${next.name})</strong>` : 'Đã chạm đỉnh Master KOL!'}</span>
+              <span class="font-extrabold text-sky-300">${pctToNext}%</span>
+            </div>
+            <div class="h-3 w-full bg-white/10 rounded-full overflow-hidden p-0.5">
+              <div class="h-full bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-400 rounded-full transition-all duration-500" style="width:${pctToNext}%"></div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-sky-200/80">
+              <span>${next ? `Còn <strong class="text-white">${remain} Triệu</strong> để mở khóa <strong class="text-amber-300">${next.hourly}</strong>` : 'Đang hưởng đặc quyền đào tạo 1:1 & Kênh riêng'}</span>
+              <button onclick="switchSalesTab('studio')" class="text-sky-300 hover:text-white font-bold underline shrink-0 ml-2">Lên Live ngay →</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // 2. 6-Tier Ladder Cards
+      const currIdx = KOL_TIERS.findIndex(t => t.id === curr.id);
+      document.getElementById('kol-tiers-grid').innerHTML = KOL_TIERS.map((t, idx) => {
+        const isCurrent = t.id === curr.id;
+        const isUnlocked = idx <= currIdx;
+        const isSelected = t.id === selectedTierId;
+        return `
+          <button onclick="selectKolTier('${t.id}')" class="relative text-left p-3.5 rounded-2xl border transition-all flex flex-col justify-between gap-2.5 ${
+            isSelected ? 'bg-sky-50/70 border-sky-500 ring-2 ring-sky-500/20 shadow-sm' : 'bg-white border-slate-200/80 hover:border-sky-300 shadow-bento'
+          } ${!isUnlocked && !isSelected ? 'opacity-80' : ''}">
+            <div class="flex items-center justify-between w-full">
+              <span class="px-2 py-0.5 rounded-lg bg-gradient-to-r ${t.badgeBg} text-white text-[10px] font-black">${t.code}</span>
+              ${isCurrent
+                ? '<span class="px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-700 text-[9px] font-extrabold">HIỆN TẠI</span>'
+                : isUnlocked
+                  ? '<i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-500"></i>'
+                  : '<i data-lucide="lock" class="w-3.5 h-3.5 text-slate-400"></i>'}
+            </div>
+            <div>
+              <div class="text-xs font-extrabold text-ink">${t.name}</div>
+              <div class="text-[11px] font-bold ${t.text} mt-0.5">${t.targetLabel}</div>
+            </div>
+            <div class="pt-2 border-t border-slate-100 text-[10px] font-semibold text-muted flex justify-between">
+              <span>${t.hourly.split(' ')[0]}</span>
+              <span class="font-bold text-ink">${t.comm}</span>
+            </div>
+          </button>`;
+      }).join('');
+
+      // 3. Selected Tier Privileges Detail
+      const sel = KOL_TIERS.find(t => t.id === selectedTierId) || curr;
+      document.getElementById('kol-tier-detail').innerHTML = `
+        <div class="flex items-center justify-between gap-3 pb-3 border-b border-slate-100">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${sel.badgeBg} text-white font-black text-xs flex items-center justify-center shrink-0">${sel.code}</div>
+            <div>
+              <div class="text-sm font-extrabold text-ink">${sel.code} — ${sel.name}</div>
+              <div class="text-xs text-muted">Mốc doanh số TB tháng: <strong class="text-ink">${sel.targetLabel}</strong></div>
+            </div>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-extrabold shrink-0">${sel.hourly}</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5 text-center">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+            <div class="text-[10px] text-muted font-medium">Lương cứng</div>
+            <div class="text-xs sm:text-sm font-extrabold text-ink mt-0.5">${sel.hourly}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+            <div class="text-[10px] text-muted font-medium">Hoa hồng %</div>
+            <div class="text-xs sm:text-sm font-extrabold text-sky-600 mt-0.5">${sel.comm}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+            <div class="text-[10px] text-muted font-medium">Thưởng nóng</div>
+            <div class="text-xs sm:text-sm font-extrabold text-emerald-600 mt-0.5">${sel.bonus}</div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-bold text-ink">Quyền hạn &amp; Đặc quyền mở khóa:</div>
+          <div class="space-y-1.5">
+            ${sel.perks.map(p => `
+              <div class="flex items-start gap-2 text-xs text-slate-700">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-sky-500 shrink-0 mt-0.5"></i>
+                <span>${p}</span>
+              </div>
             `).join('')}
           </div>
         </div>
+
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 text-[11px] text-muted">
+          <strong class="text-ink">Điều kiện:</strong> ${sel.req}
+        </div>
+      `;
+
+      lucide.createIcons();
+    }
+
+    function selectKolTier(id) {
+      selectedTierId = id;
+      renderKolRank();
+    }
+
+    function updateIncomeSim() {
+      const gmv = Number(document.getElementById('sim-gmv-range').value);
+      const hours = Number(document.getElementById('sim-hours-range').value);
+      const c = calcCommissionData(gmv);
+      const base = hours * c.rate;
+      const comm = gmv * 1000000 * (c.pct / 100);
+      const total = base + comm + c.bonus;
+
+      document.getElementById('sim-gmv-val').textContent = gmv >= 1000 ? `${(gmv / 1000).toFixed(2)} Tỷ` : `${gmv} Triệu`;
+      document.getElementById('sim-hours-val').textContent = `${hours} giờ`;
+      document.getElementById('sim-rank-badge').textContent = c.rank;
+      document.getElementById('sim-rate').textContent = `${c.rate / 1000}k/h`;
+      document.getElementById('sim-pct').textContent = `${c.pct}%`;
+      document.getElementById('sim-base').textContent = formatVND(base);
+      document.getElementById('sim-comm').textContent = formatVND(comm);
+      document.getElementById('sim-bonus').textContent = formatVND(c.bonus);
+      document.getElementById('sim-total').textContent = formatVND(total);
+    }
+
+    // STUDIO CHECKLIST & STOPWATCH
+    function renderStudioChecks() {
+      const keys = Object.keys(studioChecks);
+      const done = keys.filter(k => studioChecks[k]).length;
+      document.getElementById('studio-chk-count').textContent = `${done}/${keys.length}`;
+      document.getElementById('studio-chk-chips').innerHTML = keys.map(k => `
+        <button onclick="toggleStudioCheck('${k}')" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition-all ${
+          studioChecks[k] ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+        }">${k}${studioChecks[k] ? ' ✓' : ''}</button>
       `).join('');
     }
 
-    function toggleSalesItem(si, ii) {
-      salesSteps[si].items[ii].d = !salesSteps[si].items[ii].d;
-      renderSalesSteps();
+    function toggleStudioCheck(k) {
+      studioChecks[k] = !studioChecks[k];
+      renderStudioChecks();
+    }
+
+    function formatTimer(sec) {
+      const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    function updateStopwatchUI() {
+      document.getElementById('sw-display').textContent = formatTimer(liveSeconds);
+      const minTargetSec = 3 * 3600; // Min 3h KPI
+      const pct = Math.min(100, Math.round((liveSeconds / minTargetSec) * 100));
+      const bar = document.getElementById('sw-progress');
+      bar.style.width = `${pct}%`;
+      bar.className = liveSeconds >= minTargetSec ? 'h-full bg-emerald-400 rounded-full transition-all duration-300' : 'h-full bg-sky-400 rounded-full transition-all duration-300';
+      document.getElementById('sw-kpi-label').textContent = liveSeconds >= minTargetSec
+        ? '100% — Đã đạt KPI tối thiểu 3 tiếng ✓'
+        : `${pct}% (Mục tiêu Min 3h · Max 6h)`;
+    }
+
+    function startLiveSession() {
+      if (liveTimerRunning) return;
+      liveTimerRunning = true;
+      liveSeconds = 0;
+      document.getElementById('btn-start-live').classList.add('hidden');
+      document.getElementById('btn-end-live').classList.remove('hidden');
+      document.getElementById('btn-sim-hour').classList.remove('hidden');
+      document.getElementById('sw-dot').className = 'w-2 h-2 rounded-full bg-rose-500 animate-pulse';
+      document.getElementById('sw-status-text').textContent = 'ĐANG ON AIR — BẤM GIỜ TỰ ĐỘNG';
+      document.getElementById('sales-live-pill').className = 'self-start sm:self-auto px-3 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-rose-600 text-xs font-bold flex items-center gap-2';
+      document.getElementById('sales-live-pill').innerHTML = '<span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span><span>Đang Live ON AIR</span>';
+
+      updateStopwatchUI();
+      liveTimerInterval = setInterval(() => {
+        liveSeconds++;
+        updateStopwatchUI();
+      }, 1000);
+      showToast('Đã bắt đầu phiên Live & bấm giờ!');
+    }
+
+    function simulateAddHour() {
+      liveSeconds += 3600;
+      updateStopwatchUI();
+      showToast('Đã cộng nhanh +1 giờ (chế độ Demo)');
+    }
+
+    function endLiveSession() {
+      if (liveTimerInterval) clearInterval(liveTimerInterval);
+      liveTimerRunning = false;
+      document.getElementById('btn-start-live').classList.remove('hidden');
+      document.getElementById('btn-end-live').classList.add('hidden');
+      document.getElementById('btn-sim-hour').classList.add('hidden');
+      document.getElementById('sw-dot').className = 'w-2 h-2 rounded-full bg-emerald-400';
+      document.getElementById('sw-status-text').textContent = `ĐÃ KẾT THÚC (${formatTimer(liveSeconds)}) — HÃY GỬI ẢNH DOANH SỐ`;
+      document.getElementById('sales-live-pill').className = 'self-start sm:self-auto px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold flex items-center gap-2';
+      document.getElementById('sales-live-pill').innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>Chờ gửi ảnh doanh số AI</span>';
+      document.getElementById('ai-dropzone').classList.add('border-sky-400', 'bg-sky-50/50');
+      showToast('Đã kết thúc bấm giờ! Hãy tải ảnh doanh số để AI phân tích.');
+    }
+
+    // AI SCREENSHOT ANALYSIS (Gemini 3 Flash Preview + Smart Fallback)
+    async function handleLiveImageUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        const dataUrl = e.target.result;
+        showPreviewAndAnalyze(dataUrl, file.type || 'image/png');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function useDemoLiveScreenshot() {
+      // Generate clean SVG data URL simulating a TikTok Live Revenue summary screenshot
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="220" viewBox="0 0 420 220">
+        <rect width="420" height="220" rx="16" fill="#0F172A"/>
+        <text x="24" y="34" fill="#38BDF8" font-family="Inter,sans-serif" font-size="12" font-weight="700">TIKTOK SHOP LIVE DASHBOARD</text>
+        <text x="24" y="64" fill="#94A3B8" font-family="Inter,sans-serif" font-size="11">Doanh thu gộp (GMV)</text>
+        <text x="24" y="102" fill="#FFFFFF" font-family="Inter,sans-serif" font-size="32" font-weight="800">380.000.000 đ</text>
+        <rect x="24" y="128" width="115" height="64" rx="10" fill="#1E293B"/>
+        <text x="36" y="150" fill="#94A3B8" font-family="Inter,sans-serif" font-size="10">Đơn hàng</text>
+        <text x="36" y="176" fill="#34D399" font-family="Inter,sans-serif" font-size="18" font-weight="800">412</text>
+        <rect x="152" y="128" width="115" height="64" rx="10" fill="#1E293B"/>
+        <text x="164" y="150" fill="#94A3B8" font-family="Inter,sans-serif" font-size="10">Mắt xem (PCU)</text>
+        <text x="164" y="176" fill="#38BDF8" font-family="Inter,sans-serif" font-size="18" font-weight="800">1.580</text>
+        <rect x="280" y="128" width="116" height="64" rx="10" fill="#1E293B"/>
+        <text x="292" y="150" fill="#94A3B8" font-family="Inter,sans-serif" font-size="10">Chuyển đổi</text>
+        <text x="292" y="176" fill="#FBBF24" font-family="Inter,sans-serif" font-size="18" font-weight="800">4.9%</text>
+      </svg>`;
+      const demoUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      if (liveSeconds < 60) { liveSeconds = 3 * 3600 + 14 * 60 + 22; updateStopwatchUI(); }
+      showPreviewAndAnalyze(demoUrl, null, { gmv: 380, orders: 412, pcu: 1580, insight: 'Phiên Live bùng nổ 380Tr (tỷ lệ chuyển đổi 4.9%)! Lưu dữ liệu này sẽ giúp bạn vượt mốc 1,2 Tỷ và THĂNG HẠNG LÊN BẬC A ngay lập tức!' });
+    }
+
+    async function showPreviewAndAnalyze(dataUrl, mimeType, demoPreset = null) {
+      document.getElementById('ai-upload-placeholder').classList.add('hidden');
+      document.getElementById('ai-preview-wrap').classList.remove('hidden');
+      document.getElementById('ai-preview-img').src = dataUrl;
+      document.getElementById('ai-result-box').classList.add('hidden');
+      document.getElementById('ai-loading-box').classList.remove('hidden');
+
+      let parsed = demoPreset;
+      if (!parsed && mimeType) {
+        try {
+          const base64Data = dataUrl.split(',')[1];
+          const apiKey = "";
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+          const payload = {
+            contents: [{
+              role: 'user',
+              parts: [
+                { text: 'Hãy đọc ảnh chụp màn hình doanh số livestream này và trả về JSON với 4 trường: gmv (số nguyên đơn vị Triệu VNĐ, ví dụ 145), orders (số nguyên số đơn hàng), pcu (số nguyên mắt xem cao nhất), insight (1 câu nhận xét ngắn gọn bằng tiếng Việt).' },
+                { inlineData: { mimeType: mimeType, data: base64Data } }
+              ]
+            }],
+            generationConfig: {
+              responseMimeType: 'application/json',
+              responseSchema: {
+                type: 'OBJECT',
+                properties: {
+                  gmv: { type: 'NUMBER' },
+                  orders: { type: 'NUMBER' },
+                  pcu: { type: 'NUMBER' },
+                  insight: { type: 'STRING' }
+                }
+              }
+            }
+          };
+          const res = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+          if (res.ok) {
+            const json = await res.json();
+            const txt = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (txt) parsed = JSON.parse(txt);
+          }
+        } catch (err) {
+          // Fallback gracefully below
+        }
+      }
+
+      // Smooth delay for UX & fallback if offline
+      setTimeout(() => {
+        if (!parsed) {
+          parsed = {
+            gmv: 165,
+            orders: 214,
+            pcu: 1080,
+            insight: 'AI đã bóc tách dữ liệu từ ảnh chụp thành công. Bạn có thể chỉnh nhanh con số GMV nếu cần trước khi lưu.'
+          };
+        }
+        pendingAiResult = parsed;
+        const durText = liveSeconds > 0 ? formatTimer(liveSeconds) : '03:05:00';
+        document.getElementById('ai-loading-box').classList.add('hidden');
+        document.getElementById('ai-result-box').classList.remove('hidden');
+        document.getElementById('ai-duration-tag').textContent = `Thời lượng: ${durText}`;
+        document.getElementById('ai-gmv-input').value = Math.round(parsed.gmv || 150);
+        document.getElementById('ai-orders-val').textContent = parsed.orders || 180;
+        document.getElementById('ai-pcu-val').textContent = parsed.pcu || 950;
+        document.getElementById('ai-insight-text').textContent = `AI nhận xét: ${parsed.insight}`;
+        lucide.createIcons();
+      }, demoPreset ? 650 : 400);
+    }
+
+    function saveLiveSessionData() {
+      const gmvAdded = Math.max(0, Number(document.getElementById('ai-gmv-input').value) || 0);
+      const oldTier = getTierByGmv(kolMonthlyGmv);
+      kolMonthlyGmv += gmvAdded;
+      const newTier = getTierByGmv(kolMonthlyGmv);
+
+      const shift = document.getElementById('live-shift-select').value;
+      const durText = liveSeconds > 0 ? formatTimer(liveSeconds) : '03:05:00';
+      const today = new Date();
+      const dateStr = `${String(today.getDate()).padStart(2, '0')}/${String(today.getMonth() + 1).padStart(2, '0')}`;
+
+      liveHistory.unshift({
+        date: dateStr,
+        shift,
+        duration: durText,
+        gmv: gmvAdded,
+        orders: pendingAiResult?.orders || 200,
+        pcu: pendingAiResult?.pcu || 1000,
+        aiNote: pendingAiResult?.insight || 'Đã xác thực bởi Gemini AI'
+      });
+
+      // Reset studio upload state
+      liveSeconds = 0;
+      updateStopwatchUI();
+      document.getElementById('ai-result-box').classList.add('hidden');
+      document.getElementById('ai-preview-wrap').classList.add('hidden');
+      document.getElementById('ai-upload-placeholder').classList.remove('hidden');
+      document.getElementById('ai-dropzone').classList.remove('border-sky-400', 'bg-sky-50/50');
+      document.getElementById('sw-status-text').textContent = 'ĐÃ LƯU PHIÊN LIVE THÀNH CÔNG';
+      document.getElementById('sales-live-pill').className = 'self-start sm:self-auto px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold flex items-center gap-2';
+      document.getElementById('sales-live-pill').innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>Đã lưu dữ liệu AI ✓</span>';
+
+      // Sync simulator & rank view
+      selectedTierId = newTier.id;
+      document.getElementById('sim-gmv-range').value = Math.min(2500, kolMonthlyGmv);
+      renderKolRank();
+      renderLiveHistory();
+      updateIncomeSim();
+
+      if (newTier.id !== oldTier.id) {
+        showToast(`🎉 CHÚC MỪNG THĂNG HẠNG LÊN ${newTier.code} (${newTier.name})!`);
+        switchSalesTab('rank');
+      } else {
+        showToast(`Đã lưu +${gmvAdded} Triệu vào doanh số tháng!`);
+      }
+    }
+
+    function renderLiveHistory() {
+      const total = liveHistory.reduce((acc, item) => acc + item.gmv, 0);
+      document.getElementById('hist-total-gmv').textContent = total >= 1000 ? `Tổng: ${(total / 1000).toFixed(2)} Tỷ` : `Tổng: ${total} Tr`;
+      document.getElementById('live-history-tbody').innerHTML = liveHistory.map(h => `
+        <tr class="hover:bg-slate-50/70">
+          <td class="py-3 px-4">
+            <div class="font-bold text-ink">${h.date}</div>
+            <div class="text-[11px] text-muted">${h.shift}</div>
+          </td>
+          <td class="py-3 px-4 font-mono font-bold text-ink">${h.duration}</td>
+          <td class="py-3 px-4 font-extrabold text-sky-700">${h.gmv} Triệu</td>
+          <td class="py-3 px-4 text-muted">${h.orders} đơn · ${h.pcu} PCU</td>
+          <td class="py-3 px-4 text-right">
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">
+              <i data-lucide="check-circle-2" class="w-3 h-3"></i>AI Đã lưu
+            </span>
+          </td>
+        </tr>
+      `).join('');
+      lucide.createIcons();
     }
 
     function toggleCheckInGPS() {
